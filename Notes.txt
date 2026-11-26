@@ -1,0 +1,10 @@
+- Moving -
+Use W, A, S, and D to walk around
+
+
+- Looking - 
+Use the Mouse Horizontal and Vertical Axis to look around
+
+
+- Jumping -
+Use the Spacebar to jump
