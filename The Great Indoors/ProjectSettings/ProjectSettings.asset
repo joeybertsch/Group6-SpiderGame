@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DefaultCompany
+  companyName: Advanced Game Programming Group 6
   productName: The Great Indoors
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
