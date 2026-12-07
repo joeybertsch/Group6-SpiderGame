@@ -5,10 +5,31 @@ using UnityEngine;
 public class SpiderLogic : MonoBehaviour
 {
     const float toDegrees = (Mathf.PI / 180f);
+    const float swingingDecelerationAngleDistance = 621.5f;
 
+    float swingingEndEasingDecelerationDividend = (((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f)) / Mathf.Exp(1f));
+    float swingingEndEasingDecelerationDivisor = ((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f));
+
+    public GameObject webGrappleLine;
+
+    GameObject friendlySpider;
+    SkinnedMeshRenderer spookySpider;
+
+    NewSpiderController spiderAnimationPlayer;
+
+    public bool arachnophobiaMode;
+
+    public bool dead;
+    public bool won;
+
+    public float currentSpawnX;
+    public float currentSpawnY;
+    public float currentSpawnZ;
 
     public float facingAngle;
     public float strafeAngle;
+
+    Camera camera;
 
     Vector3 walkingDirection;
 
@@ -19,16 +40,47 @@ public class SpiderLogic : MonoBehaviour
     bool againstWall;
     GameObject currentWall;
 
+    bool leftMouseActive;
+    bool rightMouseActive;
+    bool webGrappleActive;
+    bool webGrappleRetracting;
+    bool webGrappleCanJump;
+    bool webReelingLimitReached;
+    bool forbidReeledInWebGrappling;
+
+    int webGrappleRetractTimer;
+
+    Vector3 grapplePivot;
+    Vector3 grappleStart;
+    Vector3 grappleWebLinePivot1;
+    Vector3 grappleWebLinePivot2;
+    Vector3 grappleWebLineStart;
+    GameObject grappleSurface;
+    GameObject grappleSecondarySurface;
+
+    GameObject grappleLine1;
+    GameObject grappleLine2;
+
+    float grappleDistance;
+    float grapplePivotLateralAngle;
+    float grapplePivotVerticalAngle;
+
     Ray groundCheck;
     Ray wallCheck;
     Ray ceilingCheck;
-    
+
     RaycastHit hit;
 
     float movingSpeed;
     float strafingSpeed;
     float flankingSpeed;
-    float turningSpeed;
+    float reelingSpeed;
+    float swingingBaseSpeed;
+    float swingingArcSpeed;
+    float swingingLeanSpeed;
+
+    int swingingState;
+    int swingingReelBufferTimer;
 
     float forwardSpeed;
     float horizontalSpeed;
@@ -44,34 +96,73 @@ public class SpiderLogic : MonoBehaviour
     void Start()
     {
         Application.targetFrameRate = 60;
+        friendlySpider = transform.Find("TheGreatIndoorsSpider").gameObject;
+        spookySpider = transform.Find("SpiderPlayer/New Spider/Cube").gameObject.GetComponent<SkinnedMeshRenderer>();
+        spiderAnimationPlayer = transform.Find("SpiderPlayer").GetComponent<NewSpiderController>();
+        camera = Camera.main;
         gravity = 0.001f;
         downwardVelocity = 0f;
         playState = 2;
         againstWall = false;
         currentWall = null;
+        leftMouseActive = false;
+        rightMouseActive = false;
+        webGrappleActive = false;
+        webGrappleRetracting = false;
+        webGrappleCanJump = true;
+        webReelingLimitReached = false;
+        forbidReeledInWebGrappling = false;
+        webGrappleRetractTimer = 50;
+        grapplePivot = new Vector3(0, 0, 0);
+        grappleStart = new Vector3(0, 0, 0);
+        grappleWebLinePivot1 = new Vector3(0, 0, 0);
+        grappleWebLinePivot2 = new Vector3(0, 0, 0);
+        grappleWebLineStart = new Vector3(0, 0, 0);
+        grappleSurface = null;
+        grappleSecondarySurface = null;
+        grappleLine1 = null;
+        grappleLine2 = null;
+        grappleDistance = 0f;
+        grapplePivotLateralAngle = 0f;
+        grapplePivotVerticalAngle = 0f;
         movingSpeed = 0f;
         strafingSpeed = 0f;
         flankingSpeed = 0f;
-        turningSpeed = 0f;
+        reelingSpeed = 0f;
+        swingingBaseSpeed = 0f;
+        swingingArcSpeed = 0f;
+        swingingLeanSpeed = 0f;
+        swingingState = 0;
+        swingingReelBufferTimer = 100;
         forwardSpeed = 0f;
         horizontalSpeed = 0f;
         wallSlideForwardSpeed = 0f;
         wallSlideHorizontalSpeed = 0f;
+        dead = false;
+        won = false;
         facingAngle = 0f;
         strafeAngle = 0f;
         walkingDirection = new Vector3(0, 0, 0);
         prevSurface = null;
+        this.transform.position = new Vector3(currentSpawnX, currentSpawnY, currentSpawnZ);
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
+        friendlySpider.SetActive(arachnophobiaMode);
+        spookySpider.enabled = !arachnophobiaMode;
+
         float speedOffset;
         float strafingOffset;
-
+        float reelingOffset;
+        float leaningOffset;
 
         speedOffset = 0f;
         strafingOffset = 0f;
+        reelingOffset = 0f;
+        leaningOffset = 0f;
+
         forwardSpeed = 0f;
         horizontalSpeed = 0f;
 
@@ -80,10 +171,12 @@ public class SpiderLogic : MonoBehaviour
         if (Input.GetKey(KeyCode.W))
         {
             speedOffset += 0.0025f;
+            leaningOffset += 1f;
         }
         if (Input.GetKey(KeyCode.S))
         {
             speedOffset -= 0.0025f;
+            leaningOffset -= 1f;
         }
 
         if (Input.GetKey(KeyCode.A))
@@ -93,6 +186,11 @@ public class SpiderLogic : MonoBehaviour
         if (Input.GetKey(KeyCode.D))
         {
             strafingOffset += 0.0025f;
+        }
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            reelingOffset += 0.0025f;
         }
 
 
@@ -121,7 +219,6 @@ public class SpiderLogic : MonoBehaviour
         {
             strafingSpeed = -0.0425f;
         }
-
 
         // Turn the player to the direction they're facing
         facingAngle = (facingAngle + 360) % 360;
@@ -166,7 +263,10 @@ public class SpiderLogic : MonoBehaviour
         }
 
         // Face the player in the facing angle direction
-        this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, facingAngle, this.transform.rotation.eulerAngles.z);
+        if (!dead && !won)
+        {
+            this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, facingAngle, this.transform.rotation.eulerAngles.z);
+        }
 
         // Find the angle of the player's front moving speed and side strafing speed
         strafeAngle = (Mathf.Atan2(movingSpeed, strafingSpeed) * Mathf.Rad2Deg);
@@ -206,19 +306,139 @@ public class SpiderLogic : MonoBehaviour
         // Initialize the position the player is trying to move into
         Vector3 nextIntendedPosition = new Vector3(0, 0, 0);
 
+        // Check if the player has shot a web grapple line and if that line's grapple hit point is in a valid spot for the player to pivot from or move into 
+        if (Input.GetMouseButton(0) && !leftMouseActive && !webGrappleActive && !forbidReeledInWebGrappling && !dead && !won)
+        {
+            leftMouseActive = true;
+
+            if (Physics.Raycast(camera.transform.position, camera.transform.forward, out hit, 1000f))
+            {
+                grapplePivot = new Vector3(this.transform.position.x - hit.point.x, this.transform.position.z - hit.point.z, 0);
+                float angleCheck = (Mathf.Atan2(grapplePivot.x, grapplePivot.y) * Mathf.Rad2Deg) - facingAngle;
+
+                if (Mathf.Cos(angleCheck * toDegrees) <= 0)
+                {
+                    grappleSurface = hit.collider.gameObject;
+                    grapplePivot = new Vector3(hit.point.x - (((-0.5f) * -Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))), hit.point.y - ((-0.4f) * Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.x * toDegrees)), hit.point.z - (((-0.5f) * -Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))));
+                    grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                    float distanceCheck = Vector3.Distance(grappleStart, grapplePivot);
+                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance && (grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance > 0) && (distanceCheck <= grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance)))
+                    {
+                        spiderAnimationPlayer.cueAnimAttacking = true;
+                        grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineConnected();
+                        webGrappleActive = true;
+                        againstWall = false;
+                        grappleWebLineStart = new Vector3(this.transform.position.x + (Mathf.Sin((facingAngle + 180) * toDegrees) * 0.43f), this.transform.position.y - 0.12f, this.transform.position.z + (Mathf.Cos((facingAngle + 180) * toDegrees) * 0.43f));
+                        grappleWebLinePivot1 = new Vector3(hit.point.x, hit.point.y, hit.point.z);
+                        grappleLine1 = Instantiate(webGrappleLine, grappleWebLineStart, this.transform.rotation);
+                        camera.GetComponent<MouseAimCamera>().locked = true;
+                        switch (playState)
+                        {
+                            case 0: // grounded (The player is walking on the ground)
+                                playState = 3; // standstill grapple (The player has latched their web grapple onto a surface while standing still)
+                                break;
+                            case 1: // ascending (The player is rising in the air from a jump)
+                                playState = 4; // ascending grapple (The player has latched their web grapple onto a surface while rising in the air)
+                                break;
+                            case 2: // descending (The player is falling down through the air)
+                                playState = 5; // descending grapple (The player has latched their web grapple onto a surface while falling down through the air)
+                                break;
+                            case 7: // reeled in (The player has completely closed the distance between themself and the current grapple hit point and is stationary at the grapple hit point)
+                                playState = 8; // reeled in grapple (The player has latched their web grapple onto a surface while stationary at the initial grapple hit point)
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Check if the player is not holding the left mouse button
+        if (leftMouseActive && !Input.GetMouseButton(0))
+        {
+            leftMouseActive = false;
+        }
+
+        // Check if the player is not holding the right mouse button
+        if (rightMouseActive && !Input.GetMouseButton(1))
+        {
+            rightMouseActive = false;
+        }
+
+        // Animate the player's web grapple line reeling back to the player's position after it's broken
+        if (webGrappleRetracting)
+        {
+            webGrappleRetractTimer--;
+
+            if (webGrappleRetractTimer <= 0)
+            {
+                webGrappleRetractTimer = 50;
+                webGrappleRetracting = false;
+                webGrappleActive = false;
+                Destroy(grappleLine1);
+            }
+        }
+
+        bool swingForbidden = false;
+        bool grappleActionInterrupted = false;
+
+        if (dead && !won)
+        {
+            if ((playState == 7) || (playState == 8))
+            {
+                Destroy(grappleLine2);
+            }
+            if (webGrappleActive)
+            {
+                webGrappleRetractTimer = 50;
+                webGrappleRetracting = false;
+                webGrappleActive = false;
+                Destroy(grappleLine1);
+            }
+            playState = 10;
+        }
+
+        if (won)
+        {
+            if ((playState == 7) || (playState == 8))
+            {
+                Destroy(grappleLine2);
+            }
+            if (webGrappleActive)
+            {
+                webGrappleRetractTimer = 50;
+                webGrappleRetracting = false;
+                webGrappleActive = false;
+                Destroy(grappleLine1);
+            }
+            playState = 11;
+        }
+
+        // Model the player's behavior to allow them to perform actions in the game world
         switch (playState) // This is a state machine representing what action the player is currently performing
         {
             case 0: // grounded (The player is walking on the ground)
 
+                if (flankingSpeed > 0f)
+                {
+                    spiderAnimationPlayer.cueAnimWalking = true;
+                }
+                else
+                {
+                    spiderAnimationPlayer.cueAnimEndWalking = true;
+                }
+
+                webReelingLimitReached = false;
+                webGrappleCanJump = true;
+
                 // Check for any close by walls
                 processStandardWallCollisions();
-                
+
 
                 groundCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z), -transform.up);
                 bool leftFloor = false;
                 bool stepBack = false;
                 nextIntendedPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
-                float test = this.transform.position.z;
+
                 if (Physics.Raycast(groundCheck, out hit, 0.6f))
                 // If the player is on solid ground move them based on the ground's slope
                 {
@@ -276,11 +496,11 @@ public class SpiderLogic : MonoBehaviour
                         newAngle = (Mathf.Atan2(floorFloatPoint.z, floorFloatPoint.x) * Mathf.Rad2Deg) - prevSurface.transform.rotation.eulerAngles.z;
 
                         Vector3 groundedPoint = new Vector3(this.transform.position.x, this.transform.position.y - 0.5f, this.transform.position.z);
-                        
+
                         float magnitude = Vector3.Distance(groundedPoint, prevSurface.transform.position);
 
                         Vector2 surfaceEdge = new Vector2((prevSurface.transform.lossyScale.x * 0.5f), (prevSurface.transform.lossyScale.y * 0.5f));
-                        
+
                         floorFloatPoint = new Vector3(Mathf.Abs(Mathf.Cos(newAngle * toDegrees) * magnitude), this.transform.position.y, Mathf.Abs(Mathf.Sin(newAngle * toDegrees) * magnitude));
 
                         if ((floorFloatPoint.x - surfaceEdge.x) < 0.45f && (floorFloatPoint.z - surfaceEdge.y) < 0.45f)
@@ -340,10 +560,16 @@ public class SpiderLogic : MonoBehaviour
                     downwardVelocity = 0.055f;
                     movingSpeed += (movingSpeed * 2);
                     playState = 1;
+                    spiderAnimationPlayer.cueAnimEndWalking = true;
+                    spiderAnimationPlayer.cueAnimJumping = true;
                 }
                 break;
             case 1: // ascending (The player is rising in the air from a jump)
-                
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                webReelingLimitReached = false;
+
                 // Accellerate the player downward at a constant rate
                 downwardVelocity -= gravity;
 
@@ -396,7 +622,7 @@ public class SpiderLogic : MonoBehaviour
                 {
                     this.transform.position = new Vector3(nextIntendedPosition.x, nextIntendedPosition.y, nextIntendedPosition.z);
                 }
-                
+
                 // Make the player start descending downward
                 if (downwardVelocity <= 0f)
                 {
@@ -405,7 +631,11 @@ public class SpiderLogic : MonoBehaviour
 
                 break;
             case 2: // descending (The player is falling down through the air)
-                
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                webReelingLimitReached = false;
+
                 // Accellerate the player downward until they reach critical velocity
                 downwardVelocity -= gravity;
                 if (downwardVelocity < -0.25f)
@@ -418,7 +648,7 @@ public class SpiderLogic : MonoBehaviour
 
                 groundCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z), -transform.up);
 
-                
+
                 if (Physics.Raycast(groundCheck, out hit, downwardVelocity + 0.5f))
                 // If the player is falling but touches ground land them at the ground's height and ground their movement
                 {
@@ -464,15 +694,1295 @@ public class SpiderLogic : MonoBehaviour
                     }
                 }
                 break;
+            case 3: // standstill grapple (The player has latched their web grapple onto a surface while standing still)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                webGrappleCanJump = true;
+                swingingReelBufferTimer = 100;
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action
+                if (Input.GetMouseButton(1) && !rightMouseActive)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 0;
+                }
+
+                // Enter the player into the reeling action and start closing the distance between them and the grapple point on their input
+                if (Input.GetKey(KeyCode.Space) && !webGrappleRetracting && !grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerStandardReeling)
+                {
+                    grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance > grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance)))
+                    {
+                        playState = 6;
+
+                        Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                        grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                        grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                        reelingSpeed = 0;
+                    }
+                }
+
+                break;
+            case 4: // ascending grapple (The player has latched their web grapple onto a surface while rising in the air)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                // Accellerate the player downward at a constant rate
+                downwardVelocity -= gravity;
+                swingingReelBufferTimer = 100;
+
+                movingSpeed = 0;
+                strafingSpeed = 0;
+                flankingSpeed = 0;
+                forwardSpeed = 0;
+                horizontalSpeed = 0;
+
+                // Check for any close by walls
+                if (processStandardWallCollisions() == 1)
+                {
+                    grappleActionInterrupted = true;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 1;
+                }
+
+                nextIntendedPosition = new Vector3(this.transform.position.x + horizontalSpeed, this.transform.position.y + downwardVelocity, this.transform.position.z + forwardSpeed);
+                groundCheck = new Ray(new Vector3(nextIntendedPosition.x, nextIntendedPosition.y, nextIntendedPosition.z), -transform.up);
+
+                // Position the player at the surface of the ground if they may be jumping into it
+                bool groundedGrapple = Physics.Raycast(groundCheck, out hit, 0.5f);
+                if (groundedGrapple)
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType != 2)
+                        {
+                            nextIntendedPosition = new Vector3(nextIntendedPosition.x, nextIntendedPosition.y + (hit.point.y - (nextIntendedPosition.y - 0.5f)), nextIntendedPosition.z);
+                            if (downwardVelocity <= 0f)
+                            {
+                                grappleActionInterrupted = true;
+                                camera.GetComponent<MouseAimCamera>().locked = false;
+                                webGrappleRetracting = true;
+                            }
+                        }
+                    }
+                }
+
+                ceilingCheck = new Ray(new Vector3(nextIntendedPosition.x, nextIntendedPosition.y - 0.48f, nextIntendedPosition.z), transform.up);
+                if (Physics.Raycast(ceilingCheck, out hit, 0.5f))
+                // Try to prevent the player from entering ceilings
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType == 2) // ceiling surface type
+                        {
+                            if ((t.gameObject.transform.rotation.x == 270) && !groundedGrapple)
+                            {
+                                this.transform.position = new Vector3(nextIntendedPosition.x, hit.point.y, nextIntendedPosition.z);
+                            }
+                            if (groundedGrapple)
+                            {
+                                grappleActionInterrupted = true;
+                                camera.GetComponent<MouseAimCamera>().locked = false;
+                                webGrappleRetracting = true;
+                            }
+                            downwardVelocity = 0;
+                        }
+                        else
+                        {
+                            this.transform.position = new Vector3(nextIntendedPosition.x, nextIntendedPosition.y, nextIntendedPosition.z);
+                        }
+                    }
+                }
+                else
+                {
+                    this.transform.position = new Vector3(nextIntendedPosition.x, nextIntendedPosition.y, nextIntendedPosition.z);
+                }
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action prematurely
+                if (Input.GetMouseButton(1) && !rightMouseActive)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 1;
+                }
+
+                if (downwardVelocity <= 0f)
+                {
+                    if ((this.transform.position.y - 0.12f) <= grapplePivot.y)
+                    // If the player starts falling but is lower than the grapple point then try to transition their grapple movement to a web swing
+                    {
+                        if (!webGrappleRetracting)
+                        {
+                            if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerSwinging)
+                            {
+                                playState = 9;
+                                grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                                grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                                if (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance <= grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance))
+                                {
+                                    webReelingLimitReached = true;
+                                }
+
+                                Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                                grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                                float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                                grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                                swingingBaseSpeed = 0f;
+                                swingingArcSpeed = 0f;
+                                swingingLeanSpeed = 0f;
+                                swingingState = 0;
+
+                                reelingSpeed = 0;
+                            }
+                            else
+                            {
+                                swingForbidden = true;
+                            }
+                        }
+                        else
+                        {
+                            if (groundedGrapple)
+                            {
+                                playState = 0;
+                            }
+                            else
+                            {
+                                playState = 2;
+                            }
+                        }
+                    }
+                    else
+                    // If the player starts falling but is higher than the grapple point then try to transition their grapple movement to a descending grapple
+                    {
+                        if (!webGrappleRetracting)
+                        {
+                            playState = 5;
+                            grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                        }
+                        else
+                        {
+                            if (groundedGrapple)
+                            {
+                                playState = 0;
+                            }
+                            else
+                            {
+                                playState = 2;
+                            }
+                        }
+                    }
+                }
+
+                // Enter the player into the reeling action and start closing the distance between them and the grapple point on their input
+                if (Input.GetKey(KeyCode.Space) && !webGrappleRetracting && !grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerStandardReeling)
+                {
+                    grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                    grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance > grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance)))
+                    {
+                        playState = 6;
+
+                        Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                        grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                        grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                        reelingSpeed = 0;
+                    }
+                    else if (swingForbidden)
+                    {
+                        grappleActionInterrupted = true;
+                        playState = 2;
+                        camera.GetComponent<MouseAimCamera>().locked = false;
+                        webGrappleRetracting = true;
+                    }
+                }
+                else if (swingForbidden)
+                {
+                    grappleActionInterrupted = true;
+                    playState = 2;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                }
+
+                if (grappleActionInterrupted)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineBroke();
+                }
+
+                break;
+            case 5: // descending grapple (The player has latched their web grapple onto a surface while falling down through the air)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                swingingReelBufferTimer = 100;
+
+                movingSpeed = 0;
+                strafingSpeed = 0;
+                flankingSpeed = 0;
+                forwardSpeed = 0;
+                horizontalSpeed = 0;
+
+                // Accellerate the player downward until they reach critical velocity
+                downwardVelocity -= gravity;
+                if (downwardVelocity < -0.25f)
+                {
+                    downwardVelocity = -0.25f;
+                }
+
+                // Check for any close by walls
+                if (processStandardWallCollisions() == 1)
+                {
+                    grappleActionInterrupted = true;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 2;
+                }
+
+                groundCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z), -transform.up);
+
+                if (Physics.Raycast(groundCheck, out hit, downwardVelocity + 0.5f))
+                // If the player is falling but touches ground land them at the ground's height and ground their movement
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        // Try to prevent the player from entering ceilings
+                        if (t.GetComponent<SurfaceLogic>().surfaceType == 2) // ceiling surface type
+                        {
+                            nextIntendedPosition = new Vector3(this.transform.position.x, this.transform.position.y + downwardVelocity, this.transform.position.z);
+                        }
+                        else
+                        {
+                            grappleActionInterrupted = true;
+                            this.transform.position = new Vector3(this.transform.position.x + horizontalSpeed, hit.point.y + 0.5f, this.transform.position.z + forwardSpeed);
+                            downwardVelocity = 0f;
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                            playState = 0;
+                        }
+                    }
+                }
+                else
+                {
+                    nextIntendedPosition = new Vector3(this.transform.position.x + horizontalSpeed, this.transform.position.y + downwardVelocity, this.transform.position.z + forwardSpeed);
+
+                    // Try to prevent the player from entering ceilings
+                    ceilingCheck = new Ray(new Vector3(nextIntendedPosition.x, nextIntendedPosition.y - 0.48f, nextIntendedPosition.z), transform.up);
+                    if (Physics.Raycast(ceilingCheck, out hit, 0.5f))
+                    {
+                        if (hit.collider.TryGetComponent(out Transform t))
+                        {
+                            if ((t.GetComponent<SurfaceLogic>().surfaceType == 2) && (t.gameObject.transform.rotation.x != 270) && (hit.point.y > nextIntendedPosition.y))
+                            {
+                                nextIntendedPosition = new Vector3(this.transform.position.x, this.transform.position.y + downwardVelocity, this.transform.position.z);
+                            }
+                        }
+                    }
+                }
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action prematurely
+                if (Input.GetMouseButton(1) && !rightMouseActive && !webGrappleRetracting)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 2;
+                }
+
+                if (!webGrappleRetracting)
+                {
+                    if ((nextIntendedPosition.y - 0.12f) <= grapplePivot.y)
+                    // If the player is falling but is lower than the grapple point then try to transition their grapple movement to a web swing
+                    {
+                        if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerSwinging)
+                        {
+                            if (grappleStart.y > grapplePivot.y)
+                            {
+                                this.transform.position = new Vector3(nextIntendedPosition.x, grapplePivot.y + 0.12f, nextIntendedPosition.z);
+                            }
+                            else
+                            {
+                                this.transform.position = new Vector3(nextIntendedPosition.x, this.transform.position.y, nextIntendedPosition.z);
+                            }
+                            playState = 9;
+                            grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                            grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                            if (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance <= grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance))
+                            {
+                                webReelingLimitReached = true;
+                            }
+
+                            Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                            grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                            float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                            grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                            if (downwardVelocity < -0.025f)
+                            {
+                                swingingBaseSpeed = 100f;
+                            }
+                            else
+                            {
+                                swingingBaseSpeed = 100f * (Mathf.Abs(downwardVelocity) / 0.025f);
+                            }
+                            if (downwardVelocity < -0.075f)
+                            {
+                                swingingArcSpeed = 200f;
+                            }
+                            else
+                            {
+                                if (downwardVelocity < -0.025f)
+                                {
+                                    swingingArcSpeed = 100f * ((Mathf.Abs(downwardVelocity) - 0.025f) / 0.025f);
+                                }
+                                else
+                                {
+                                    swingingArcSpeed = 0f;
+                                }
+                            }
+                            swingingLeanSpeed = 0f;
+                            swingingState = 0;
+
+                            reelingSpeed = 0;
+                        }
+                        else
+                        {
+                            swingForbidden = true;
+                        }
+                    }
+                    else
+                    {
+                        this.transform.position = nextIntendedPosition;
+                    }
+                }
+
+                // Enter the player into the reeling action and start closing the distance between them and the grapple point on their input
+                if (Input.GetKey(KeyCode.Space) && !webGrappleRetracting && !webReelingLimitReached && !grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerStandardReeling)
+                {
+                    grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                    grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance > grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance)))
+                    {
+                        playState = 6;
+
+                        Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                        grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                        grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                        reelingSpeed = 0;
+                    }
+                    else
+                    {
+                        webReelingLimitReached = true;
+                        if (swingForbidden)
+                        {
+                            grappleActionInterrupted = true;
+                            playState = 2;
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                        }
+                    }
+                }
+                else if (swingForbidden)
+                {
+                    grappleActionInterrupted = true;
+                    playState = 2;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                }
+
+                if (grappleActionInterrupted)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineBroke();
+                }
+
+                break;
+            case 6: // reeling (The player is reeling in their web grapple line and closing the distance between themself and the current grapple hit point)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                downwardVelocity = 0f;
+
+                movingSpeed = 0;
+                strafingSpeed = 0;
+                flankingSpeed = 0;
+                forwardSpeed = 0;
+                horizontalSpeed = 0;
+
+                // Check for any close by walls
+                if (processStandardWallCollisions() == 1)
+                {
+                    grappleActionInterrupted = true;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 2;
+                }
+
+                groundCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z), -transform.up);
+
+                if (Physics.Raycast(groundCheck, out hit, downwardVelocity + 0.48f))
+                // If the player is falling but touches ground land them at the ground's height and ground their movement
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType != 2)
+                        {
+                            grappleActionInterrupted = true;
+                            this.transform.position = new Vector3(this.transform.position.x + horizontalSpeed, hit.point.y + 0.5f, this.transform.position.z + forwardSpeed);
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                            playState = 0;
+                            if (reelingSpeed >= 0.0425f)
+                            {
+                                movingSpeed = 0.0425f;
+                            }
+                        }
+                    }
+                }
+
+                nextIntendedPosition = new Vector3(this.transform.position.x + horizontalSpeed, this.transform.position.y + downwardVelocity, this.transform.position.z + forwardSpeed);
+                ceilingCheck = new Ray(new Vector3(nextIntendedPosition.x, nextIntendedPosition.y - 0.48f, nextIntendedPosition.z), transform.up);
+
+                // Try to prevent the player from entering ceilings
+                if (Physics.Raycast(ceilingCheck, out hit, 0.5f))
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType == 2) // ceiling surface type
+                        {
+                            grappleActionInterrupted = true;
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                            playState = 2;
+                            if ((reelingSpeed >= 0.0425f) && (t.gameObject.transform.rotation.x == 270))
+                            {
+                                movingSpeed = 0.0425f;
+                            }
+                        }
+                    }
+                }
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action prematurely
+                if (Input.GetMouseButton(1) && !rightMouseActive && !webGrappleRetracting)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    if (reelingSpeed >= 0.0425f)
+                    {
+                        movingSpeed = 0.085f;
+                        if (webGrappleCanJump)
+                        {
+                            spiderAnimationPlayer.cueAnimJumping = true;
+                            downwardVelocity = 0.055f;
+                            playState = 1;
+                            webGrappleCanJump = false;
+                        }
+                        else
+                        {
+                            playState = 2;
+                        }
+                    }
+                    else
+                    {
+                        playState = 2;
+                    }
+                }
+
+                nextIntendedPosition = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Abs(Mathf.Cos(grapplePivotVerticalAngle * toDegrees))), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Abs(Mathf.Cos(grapplePivotVerticalAngle * toDegrees))));
+
+                if (!webGrappleRetracting)
+                {
+                    // Move the player in the front direction they're reeling
+                    if (reelingOffset == 0 && reelingSpeed != 0)
+                    {
+                        reelingSpeed -= 0.0025f * Mathf.Sign(reelingSpeed);
+                    }
+                    else
+                    {
+                        reelingSpeed += reelingOffset;
+                    }
+
+                    if (Mathf.Abs(reelingSpeed) < 0.0001f)
+                    {
+                        reelingSpeed = 0f;
+                    }
+
+                    // Cap the player's reeling speed
+                    if (reelingSpeed > 0.1275f)
+                    {
+                        reelingSpeed = 0.1275f;
+                    }
+                    if (reelingSpeed < -0.1275f)
+                    {
+                        reelingSpeed = -0.1275f;
+                    }
+
+                    grappleDistance -= reelingSpeed;
+
+                    if (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance <= grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance))
+                    {
+                        grappleDistance = grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance;
+                        reelingSpeed = 0f;
+                        webReelingLimitReached = true;
+                    }
+
+                    if (grappleDistance > 0)
+                    {
+                        if ((!Input.GetKey(KeyCode.Space)) || webReelingLimitReached)
+                        // If the player still has some distance in their web grapple line but has stopped reeling it in then try to transition their grapple movement to a web swing
+                        {
+                            grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+
+                            if (grappleStart.y > grapplePivot.y)
+                            {
+                                playState = 5;
+                            }
+                            else
+                            {
+                                if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerSwinging)
+                                {
+                                    playState = 9;
+                                    grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                                    grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                                    Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                                    grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                                    float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                                    grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                                    swingingBaseSpeed = 0f;
+                                    swingingArcSpeed = 0f;
+                                    swingingLeanSpeed = 0f;
+                                    swingingState = 0;
+                                }
+                                else
+                                {
+                                    grappleActionInterrupted = true;
+                                    playState = 2;
+                                    camera.GetComponent<MouseAimCamera>().locked = false;
+                                    webGrappleRetracting = true;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    // If the player has reeled in their grapple line as much as it can be reeled in then lock their position to the grapple hit point
+                    {
+                        grappleDistance = 0;
+                        reelingSpeed = 0;
+                        if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerFullReelIn)
+                        {
+                            playState = 7;
+                            if (grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerGrappleInFullReelIn)
+                            {
+                                forbidReeledInWebGrappling = true;
+                            }
+                            grappleSecondarySurface = grappleSurface;
+
+                            Destroy(grappleLine1);
+                            webGrappleActive = false;
+
+                            grappleWebLineStart = new Vector3(nextIntendedPosition.x + (Mathf.Sin((facingAngle + 180) * toDegrees) * 0.43f), nextIntendedPosition.y - 0.12f, nextIntendedPosition.z + (Mathf.Cos((facingAngle + 180) * toDegrees) * 0.43f));
+                            grappleWebLinePivot2 = grappleWebLinePivot1;
+                            grappleLine2 = Instantiate(webGrappleLine, grappleWebLineStart, this.transform.rotation);
+                            positionWebGrappleLine(grappleWebLineStart, grappleWebLinePivot2, grappleLine2, 1f);
+                        }
+                        else
+                        {
+                            grappleActionInterrupted = true;
+                            playState = 2;
+                            webGrappleRetracting = true;
+                        }
+
+                        camera.GetComponent<MouseAimCamera>().locked = false;
+                    }
+
+                    this.transform.position = nextIntendedPosition;
+                }
+
+                if (grappleActionInterrupted)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineBroke();
+                }
+
+                break;
+            case 7: // reeled in (The player has completely closed the distance between themself and the current grapple hit point and is stationary at the grapple hit point)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                webGrappleCanJump = true;
+                swingingReelBufferTimer = 100;
+
+                // Position the secondary grapple line
+                grappleWebLineStart = new Vector3(this.transform.position.x + (Mathf.Sin((facingAngle + 180) * toDegrees) * 0.43f), this.transform.position.y - 0.12f, this.transform.position.z + (Mathf.Cos((facingAngle + 180) * toDegrees) * 0.43f));
+                positionWebGrappleLine(grappleWebLineStart, grappleWebLinePivot2, grappleLine2, 1f);
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action
+                if (Input.GetMouseButton(1) && !rightMouseActive && !webGrappleRetracting)
+                {
+                    grappleSecondarySurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    Destroy(grappleLine2);
+                    forbidReeledInWebGrappling = false;
+
+                    grappleWebLinePivot1 = grappleWebLinePivot2;
+                    grappleLine1 = Instantiate(webGrappleLine, grappleWebLineStart, this.transform.rotation);
+                    positionWebGrappleLine(grappleWebLineStart, grappleWebLinePivot1, grappleLine1, 1f);
+
+                    webGrappleActive = true;
+                    webGrappleRetracting = true;
+
+                    if (Input.GetKey(KeyCode.Space))
+                    {
+                        spiderAnimationPlayer.cueAnimJumping = true;
+                        downwardVelocity = 0.055f;
+                        playState = 1;
+                    }
+                    else
+                    {
+                        playState = 2;
+                    }
+                }
+
+                break;
+            case 8: // reeled in grapple (The player has latched their web grapple onto a surface while stationary at the initial grapple hit point)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                swingingReelBufferTimer = 100;
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action
+                if (Input.GetMouseButton(1) && !rightMouseActive)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 7;
+                }
+
+                // Enter the player into the reeling action and start closing the distance between them and the grapple point on their input
+                if (Input.GetKey(KeyCode.Space) && !webGrappleRetracting)
+                {
+                    Destroy(grappleLine2);
+
+                    grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                    grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+                    if (((!grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance > grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance))) && !grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerStandardReeling)
+                    {
+                        playState = 6;
+
+                        Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                        grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                        grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                        reelingSpeed = 0;
+                    }
+                    else
+                    {
+                        if (grappleStart.y > grapplePivot.y)
+                        {
+                            playState = 5;
+                        }
+                        else
+                        {
+                            if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerSwinging)
+                            {
+                                playState = 9;
+                                grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                                grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                                webReelingLimitReached = true;
+
+                                Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                                grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                                float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                                grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                                swingingBaseSpeed = 0f;
+                                swingingArcSpeed = 0f;
+                                swingingLeanSpeed = 0f;
+                                swingingState = 0;
+
+                                reelingSpeed = 0;
+                            }
+                            else
+                            {
+                                grappleActionInterrupted = true;
+                                playState = 2;
+                                camera.GetComponent<MouseAimCamera>().locked = false;
+                                webGrappleRetracting = true;
+                            }
+                        }
+                    }
+                }
+
+                if (grappleActionInterrupted)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineBroke();
+                }
+
+                break;
+            case 9: // swinging (The player is swinging through the air on their web grapple line in an arcing motion)
+
+                spiderAnimationPlayer.cueAnimEndWalking = true;
+
+                downwardVelocity = 0f;
+
+                movingSpeed = 0;
+                strafingSpeed = 0;
+                flankingSpeed = 0;
+                forwardSpeed = 0;
+                horizontalSpeed = 0;
+
+                // Check for any close by walls
+                if (processStandardWallCollisions() == 1)
+                {
+                    grappleActionInterrupted = true;
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    playState = 2;
+                }
+
+                groundCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z), -transform.up);
+
+                if (Physics.Raycast(groundCheck, out hit, downwardVelocity + 0.5f))
+                // If the player is falling but touches ground land them at the ground's height and ground their movement
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType != 2)
+                        {
+                            grappleActionInterrupted = true;
+                            this.transform.position = new Vector3(this.transform.position.x + horizontalSpeed, hit.point.y + 0.5f, this.transform.position.z + forwardSpeed);
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                            playState = 0;
+                            if (Mathf.Abs(swingingArcSpeed) >= 100f)
+                            {
+                                movingSpeed = 0.0425f * Mathf.Sign(swingingArcSpeed);
+                            }
+                        }
+                    }
+                }
+
+                nextIntendedPosition = new Vector3(this.transform.position.x + horizontalSpeed, this.transform.position.y + downwardVelocity, this.transform.position.z + forwardSpeed);
+                ceilingCheck = new Ray(new Vector3(nextIntendedPosition.x, nextIntendedPosition.y - 0.48f, nextIntendedPosition.z), transform.up);
+
+                // Try to prevent the player from entering ceilings
+                if (Physics.Raycast(ceilingCheck, out hit, 0.5f))
+                {
+                    if (hit.collider.TryGetComponent(out Transform t))
+                    {
+                        if (t.GetComponent<SurfaceLogic>().surfaceType == 2) // ceiling surface type
+                        {
+                            grappleActionInterrupted = true;
+                            camera.GetComponent<MouseAimCamera>().locked = false;
+                            webGrappleRetracting = true;
+                            playState = 2;
+                            if ((Mathf.Abs(swingingArcSpeed) >= 100f) && (t.gameObject.transform.rotation.x == 270))
+                            {
+                                movingSpeed = 0.0425f * Mathf.Sign(swingingArcSpeed);
+                            }
+                        }
+                    }
+                }
+
+                // Let the player pull their web grapple connection out of the current grapple hit point to end their action prematurely
+                if (Input.GetMouseButton(1) && !rightMouseActive && !webGrappleRetracting)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLinePulled();
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                    webGrappleRetracting = true;
+                    if (Input.GetKey(KeyCode.Space))
+                    {
+                        spiderAnimationPlayer.cueAnimJumping = true;
+                        downwardVelocity = 0.055f;
+                        playState = 1;
+                    }
+                    else
+                    {
+                        playState = 2;
+                    }
+                    movingSpeed = 0.085f * (swingingLeanSpeed * 0.01f);
+                }
+
+
+                if (grapplePivotVerticalAngle >= 90f)
+                {
+                    swingingReelBufferTimer = 0;
+                }
+
+                // Allow the player to still transition into a full reel action from a swing if they still have buffer time
+                if ((swingingReelBufferTimer > 0) && !webGrappleRetracting && !grappleSurface.GetComponent<SurfaceLogic>().preventReelingInSwingBufferPeriod && !webReelingLimitReached)
+                {
+                    if (Input.GetKey(KeyCode.Space))
+                    {
+                        playState = 6;
+                        grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
+                        grappleDistance = Vector3.Distance(grappleStart, grapplePivot);
+
+                        Vector3 pivotOriginOffset = new Vector3(grapplePivot.x - grappleStart.x, grapplePivot.y - grappleStart.y, grapplePivot.z - grappleStart.z);
+                        grapplePivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+                        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+                        grapplePivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+                        if (grappleSurface.GetComponent<SurfaceLogic>().preventReelingWhileSwinging)
+                        {
+                            reelingSpeed = 0;
+                        }
+                    }
+                    swingingReelBufferTimer--;
+                }
+
+                if (playState == 9)
+                {
+                    // Move the player in the front direction they're reeling
+                    if (reelingOffset == 0 && reelingSpeed != 0)
+                    {
+                        reelingSpeed -= 0.0025f * Mathf.Sign(reelingSpeed);
+                    }
+                    else if (Mathf.Abs(reelingSpeed) <= 0.0425f)
+                    {
+                        reelingSpeed += reelingOffset;
+                    }
+
+                    // Limit the player's reeling speed to stabilize to a slow reeling speed or no reeling speed
+                    if (reelingSpeed > 0.0425f)
+                    {
+                        if (Mathf.Abs(reelingSpeed) - 0.0425 < 0.0025)
+                        {
+                            reelingSpeed = 0.0425f;
+                        }
+                        else
+                        {
+                            reelingSpeed -= 0.0025f;
+                        }
+                    }
+                    if (reelingSpeed < -0.0425f)
+                    {
+                        if (Mathf.Abs(reelingSpeed) - 0.0425 < 0.0025)
+                        {
+                            reelingSpeed = -0.0425f;
+                        }
+                        else
+                        {
+                            reelingSpeed += 0.0025f;
+                        }
+                    }
+
+                    if (Mathf.Abs(reelingSpeed) < 0.001f)
+                    {
+                        reelingSpeed = 0f;
+                    }
+                }
+
+                if (!grappleSurface.GetComponent<SurfaceLogic>().preventReelingWhileSwinging && !webReelingLimitReached)
+                {
+                    grappleDistance -= reelingSpeed;
+                }
+
+                if (!webReelingLimitReached && (grappleSurface.GetComponent<SurfaceLogic>().limitReelLineMinDistance && (grappleDistance <= grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance)))
+                {
+                    grappleDistance = grappleSurface.GetComponent<SurfaceLogic>().maxPreventReelingLineDistance;
+                    reelingSpeed = 0f;
+                    webReelingLimitReached = true;
+                }
+
+                // Check if the player has reeled in their grapple line as much as it can be reeled in and lock their position to the grapple hit point if needed
+                if ((grappleDistance <= 0) && !webGrappleRetracting)
+                {
+                    grappleDistance = 0;
+                    reelingSpeed = 0;
+                    if (!grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerFullReelIn)
+                    {
+                        playState = 7;
+                        if (grappleSurface.GetComponent<SurfaceLogic>().forbidPlayerGrappleInFullReelIn)
+                        {
+                            forbidReeledInWebGrappling = true;
+                        }
+                        grappleSecondarySurface = grappleSurface;
+
+                        this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                        Destroy(grappleLine1);
+                        webGrappleActive = false;
+
+                        grappleWebLineStart = new Vector3(this.transform.position.x + (Mathf.Sin((facingAngle + 180) * toDegrees) * 0.43f), this.transform.position.y - 0.12f, this.transform.position.z + (Mathf.Cos((facingAngle + 180) * toDegrees) * 0.43f));
+                        grappleWebLinePivot2 = grappleWebLinePivot1;
+                        grappleLine2 = Instantiate(webGrappleLine, grappleWebLineStart, this.transform.rotation);
+                        positionWebGrappleLine(grappleWebLineStart, grappleWebLinePivot2, grappleLine2, 1f);
+                    }
+                    else
+                    {
+                        grappleActionInterrupted = true;
+                        playState = 2;
+                        webGrappleRetracting = true;
+                    }
+
+                    camera.GetComponent<MouseAimCamera>().locked = false;
+                }
+
+                if (playState == 9)
+                {
+                    // Move the player in the direction they're leaning relative to their swinging direction
+                    if (leaningOffset == 0f && swingingLeanSpeed != 0f)
+                    {
+                        swingingLeanSpeed -= 1f * Mathf.Sign(swingingLeanSpeed);
+                    }
+                    else
+                    {
+                        swingingLeanSpeed += leaningOffset;
+                    }
+
+                    if (Mathf.Abs(swingingLeanSpeed) < 0.0001f)
+                    {
+                        swingingLeanSpeed = 0f;
+                    }
+
+                    // Cap the player's leaning speed
+                    if (swingingLeanSpeed > 100f)
+                    {
+                        swingingLeanSpeed = 100f;
+                    }
+                    if (swingingLeanSpeed < -100f)
+                    {
+                        swingingLeanSpeed = -100f;
+                    }
+
+                    // Model the arcing motion for the player to allow them to swing through the air
+                    switch (swingingState) // This is a state machine representing what phase of an arcing swing the player is currently performing
+                    {
+                        case 0: // swinging forward (The player is swinging forward through the air in an arcing motion)
+
+                            grapplePivotVerticalAngle += (((swingingBaseSpeed * 0.01f) + (((swingingArcSpeed * 0.02f) + ((swingingLeanSpeed * 0.01f) * Mathf.Abs(swingingArcSpeed * 0.005f))) * Mathf.Abs(swingingBaseSpeed * 0.01f))) / grappleDistance);
+                            this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                            if (swingingBaseSpeed < 100f)
+                            {
+                                swingingBaseSpeed += 2f;
+                            }
+
+                            if (swingingBaseSpeed > 100f)
+                            {
+                                swingingBaseSpeed = 100f;
+                            }
+
+                            if ((180f - (swingingDecelerationAngleDistance / grappleDistance)) < 90f)
+                            {
+                                if (grapplePivotVerticalAngle >= 90f)
+                                {
+                                    swingingArcSpeed -= 1f;
+
+                                    if (swingingArcSpeed < 0f)
+                                    {
+                                        swingingArcSpeed = 0f;
+                                    }
+                                }
+                                else
+                                {
+                                    if ((swingingBaseSpeed == 100f) && (swingingArcSpeed < 200f))
+                                    {
+                                        swingingArcSpeed += 1f;
+                                    }
+
+                                    if (swingingArcSpeed > 200f)
+                                    {
+                                        swingingArcSpeed = 200f;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (grapplePivotVerticalAngle >= (180f - (swingingDecelerationAngleDistance / grappleDistance)))
+                                {
+                                    swingingArcSpeed -= 1f;
+
+                                    if (swingingArcSpeed < 0f)
+                                    {
+                                        swingingArcSpeed = 0f;
+                                    }
+                                }
+                                else
+                                {
+                                    if ((swingingBaseSpeed == 100f) && (swingingArcSpeed < 200f))
+                                    {
+                                        swingingArcSpeed += 1f;
+                                    }
+
+                                    if (swingingArcSpeed > 200f)
+                                    {
+                                        swingingArcSpeed = 200f;
+                                    }
+                                }
+                            }
+
+                            if (grapplePivotVerticalAngle >= 180f)
+                            {
+                                swingingState = 1;
+                            }
+                            break;
+                        case 1: // easing forward (The player is coming to a stop from a forward arcing motion)
+
+                            if (grapplePivotVerticalAngle >= 270f)
+                            {
+                                grapplePivotVerticalAngle = 270f;
+                                this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                                swingingState = 2;
+                                swingingBaseSpeed = 0f;
+                                swingingArcSpeed = 0f;
+                                swingingLeanSpeed = 0f;
+                            }
+                            else
+                            {
+                                float nextIntendedAngle = (((swingingBaseSpeed * 0.01f) + (((swingingArcSpeed * 0.02f) + ((swingingLeanSpeed * 0.01f) * Mathf.Abs(swingingArcSpeed * 0.005f))) * Mathf.Abs(swingingBaseSpeed * 0.01f))) / grappleDistance);
+                                grapplePivotVerticalAngle += nextIntendedAngle * (-Mathf.Log((((grapplePivotVerticalAngle + nextIntendedAngle) - 180f) + swingingEndEasingDecelerationDividend) / swingingEndEasingDecelerationDivisor));
+                                this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                                if (swingingBaseSpeed > 0f)
+                                {
+                                    swingingBaseSpeed -= 1.25f;
+                                }
+
+                                if (swingingBaseSpeed < 0f)
+                                {
+                                    swingingBaseSpeed = 0f;
+                                }
+
+                                if (swingingArcSpeed > 0f)
+                                {
+                                    swingingArcSpeed -= 1f;
+                                }
+
+                                if (swingingArcSpeed < 0f)
+                                {
+                                    swingingArcSpeed = 0f;
+                                }
+
+                                if (swingingBaseSpeed == 0f)
+                                {
+                                    swingingState = 2;
+                                    swingingBaseSpeed = 0f;
+                                    swingingArcSpeed = 0f;
+                                    swingingLeanSpeed = 0f;
+                                }
+                            }
+                            break;
+                        case 2: // swinging backward (The player is swinging backward through the air in an arcing motion)
+
+                            grapplePivotVerticalAngle += (((swingingBaseSpeed * 0.01f) + (((swingingArcSpeed * 0.02f) + ((swingingLeanSpeed * 0.01f) * Mathf.Abs(swingingArcSpeed * 0.005f))) * Mathf.Abs(swingingBaseSpeed * 0.01f))) / grappleDistance);
+                            this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                            if (swingingBaseSpeed > -100f)
+                            {
+                                swingingBaseSpeed -= 2f;
+                            }
+
+                            if (swingingBaseSpeed < -100f)
+                            {
+                                swingingBaseSpeed = -100f;
+                            }
+
+                            if ((0f + (swingingDecelerationAngleDistance / grappleDistance)) > 90f)
+                            {
+                                if (grapplePivotVerticalAngle <= 90f)
+                                {
+                                    swingingArcSpeed += 1f;
+
+                                    if (swingingArcSpeed > 0f)
+                                    {
+                                        swingingArcSpeed = 0f;
+                                    }
+                                }
+                                else
+                                {
+                                    if ((swingingBaseSpeed == -100f) && (swingingArcSpeed > -200f))
+                                    {
+                                        swingingArcSpeed -= 1f;
+                                    }
+
+                                    if (swingingArcSpeed < -200f)
+                                    {
+                                        swingingArcSpeed = -200f;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (grapplePivotVerticalAngle <= (0f + (swingingDecelerationAngleDistance / grappleDistance)))
+                                {
+                                    swingingArcSpeed += 1f;
+
+                                    if (swingingArcSpeed > 0f)
+                                    {
+                                        swingingArcSpeed = 0f;
+                                    }
+                                }
+                                else
+                                {
+                                    if ((swingingBaseSpeed == -100f) && (swingingArcSpeed > -200f))
+                                    {
+                                        swingingArcSpeed -= 1f;
+                                    }
+
+                                    if (swingingArcSpeed < -200f)
+                                    {
+                                        swingingArcSpeed = -200f;
+                                    }
+                                }
+                            }
+
+                            if (grapplePivotVerticalAngle <= 0f)
+                            {
+                                swingingState = 3;
+                            }
+                            break;
+                        case 3: // easing backward (The player is coming to a stop from a backward arcing motion)
+
+                            if (grapplePivotVerticalAngle <= -90f)
+                            {
+                                grapplePivotVerticalAngle = -90f;
+                                this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                                swingingState = 0;
+                                swingingBaseSpeed = 0f;
+                                swingingArcSpeed = 0f;
+                                swingingLeanSpeed = 0f;
+                            }
+                            else
+                            {
+                                float nextIntendedAngle = (((swingingBaseSpeed * 0.01f) + (((swingingArcSpeed * 0.02f) + ((swingingLeanSpeed * 0.01f) * Mathf.Abs(swingingArcSpeed * 0.005f))) * Mathf.Abs(swingingBaseSpeed * 0.01f))) / grappleDistance);
+                                grapplePivotVerticalAngle += nextIntendedAngle * (-Mathf.Log(((-(grapplePivotVerticalAngle + nextIntendedAngle)) + swingingEndEasingDecelerationDividend) / swingingEndEasingDecelerationDivisor));
+                                this.transform.position = new Vector3(grapplePivot.x - ((Mathf.Cos(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)), (grapplePivot.y + 0.12f) - (Mathf.Sin(grapplePivotVerticalAngle * toDegrees) * grappleDistance), grapplePivot.z - ((Mathf.Sin(grapplePivotLateralAngle * toDegrees) * grappleDistance) * Mathf.Cos(grapplePivotVerticalAngle * toDegrees)));
+
+                                if (swingingBaseSpeed < 0f)
+                                {
+                                    swingingBaseSpeed += 1.25f;
+                                }
+
+                                if (swingingBaseSpeed > 0f)
+                                {
+                                    swingingBaseSpeed = 0f;
+                                }
+
+                                if (swingingArcSpeed < 0f)
+                                {
+                                    swingingArcSpeed += 1f;
+                                }
+
+                                if (swingingArcSpeed > 0f)
+                                {
+                                    swingingArcSpeed = 0f;
+                                }
+
+                                if (swingingBaseSpeed == 0f)
+                                {
+                                    swingingState = 0;
+                                    swingingBaseSpeed = 0f;
+                                    swingingArcSpeed = 0f;
+                                    swingingLeanSpeed = 0f;
+                                }
+                            }
+                            break;
+                    }
+                }
+
+                if (grappleActionInterrupted)
+                {
+                    grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineBroke();
+                }
+
+                break;
+            case 10: // dead (The player has died and no longer has control of their character)
+
+                camera.GetComponent<MouseAimCamera>().locked = true;
+                if (!arachnophobiaMode)
+                {
+                    this.transform.rotation = Quaternion.Euler(0f, facingAngle, this.transform.rotation.eulerAngles.z);
+                    spiderAnimationPlayer.cueAnimEndWalking = true;
+                    spiderAnimationPlayer.cueAnimDying = true;
+                }
+                else
+                {
+                    this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x - 1f, this.transform.rotation.eulerAngles.y, this.transform.rotation.eulerAngles.z);
+                    if (this.transform.rotation.eulerAngles.x <= 280f)
+                    {
+                        this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x + 1f, this.transform.rotation.eulerAngles.y, this.transform.rotation.eulerAngles.z);
+                    }
+                }
+
+                Debug.Log("You Died");
+                break;
+            case 11: // won (The player has completed their current level objective)
+
+                camera.GetComponent<MouseAimCamera>().locked = true;
+                if (!arachnophobiaMode)
+                {
+                    camera.GetComponent<MouseAimCamera>().noSpin = false;
+                    this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, facingAngle, this.transform.rotation.eulerAngles.z);
+                    spiderAnimationPlayer.cueAnimEndWalking = true;
+                    spiderAnimationPlayer.cueAnimJumping = true;
+                }
+                else
+                {
+                    camera.GetComponent<MouseAimCamera>().noSpin = true;
+                    this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, this.transform.rotation.eulerAngles.y + 1f, this.transform.rotation.eulerAngles.z);
+                }
+
+                Debug.Log("You Won");
+                break;
         }
-        
+
+        // Check if the player is holding the right mouse button
+        if (Input.GetMouseButton(1) && !rightMouseActive)
+        {
+            rightMouseActive = true;
+        }
+
+        // If the player has a web grapple line active then continuously reposition it relative to them
+        if (webGrappleActive)
+        {
+            grappleWebLineStart = new Vector3(this.transform.position.x + (Mathf.Sin((facingAngle + 180) * toDegrees) * 0.43f), this.transform.position.y - 0.12f, this.transform.position.z + (Mathf.Cos((facingAngle + 180) * toDegrees) * 0.43f));
+            positionWebGrappleLine(grappleWebLineStart, grappleWebLinePivot1, grappleLine1, (webGrappleRetractTimer / 50f));
+        }
+    }
+
+    // Transforms a web grapple line between the spider and the current grapple hit point to make it look visually correct
+    void positionWebGrappleLine(Vector3 start, Vector3 pivot, GameObject webLine, float extensionPercentage)
+    {
+        float lineDistance = Vector3.Distance(start, pivot);
+
+        Vector3 pivotOriginOffset = new Vector3(pivot.x - start.x, pivot.y - start.y, pivot.z - start.z);
+        float pivotLateralAngle = Mathf.Atan2(pivotOriginOffset.z, pivotOriginOffset.x) * Mathf.Rad2Deg;
+        float pivotLateralDistance = Mathf.Sqrt((pivotOriginOffset.x * pivotOriginOffset.x) + (pivotOriginOffset.z * pivotOriginOffset.z));
+        float pivotVerticalAngle = Mathf.Atan2(pivotOriginOffset.y, pivotLateralDistance) * Mathf.Rad2Deg;
+
+        webLine.transform.position = new Vector3(start.x + (pivotOriginOffset.x * (0.5f * extensionPercentage)), start.y + (pivotOriginOffset.y * (0.5f * extensionPercentage)), start.z + (pivotOriginOffset.z * (0.5f * extensionPercentage)));
+        webLine.transform.rotation = Quaternion.Euler(-pivotVerticalAngle, (90 - pivotLateralAngle), 0);
+        webLine.transform.localScale = new Vector3(1, 1, (lineDistance * extensionPercentage));
     }
 
 
-    void processStandardWallCollisions()
+    int processStandardWallCollisions()
     {
         // Wall raycasts will have a lower ray check and a higher ray check to give a wall more range to affect the player
-        
+        int outcome = 0;
+
         wallSlideForwardSpeed = 0f;
         wallSlideHorizontalSpeed = 0f;
 
@@ -524,6 +2034,7 @@ public class SpiderLogic : MonoBehaviour
                                 float hitPointX = surroundingWallCollisionHitWallObjects[i].point.x;
                                 float hitPointZ = surroundingWallCollisionHitWallObjects[i].point.z;
                                 againstWall = true;
+                                outcome = 1;
                                 float wallLateralSlidePercentage = 1f - ((((hitPointX - this.transform.position.x) * (hitPointX - this.transform.position.x)) + ((hitPointZ - this.transform.position.z) * (hitPointZ - this.transform.position.z))) / ((0.5f + flankingSpeed) * (0.5f + flankingSpeed)));
 
                                 float wallLateralSlideStrength = Mathf.Sin(((facingAngle + (90 - strafeAngle)) - t.rotation.eulerAngles.y) * toDegrees);
@@ -743,7 +2254,7 @@ public class SpiderLogic : MonoBehaviour
 
             int currentWallCollideMisses = 0;
             wallCheck = new Ray(new Vector3(this.transform.position.x, this.transform.position.y - 0.34f, this.transform.position.z), Quaternion.Euler(wallInwardRotation) * Vector3.forward);
-            
+
             // Check to see if the player is no longer touching their current wall or if they're touching a different wall
             // If the player is touching a different wall then translate their position to up against the other wall
             if (Physics.Raycast(wallCheck, out hit, 0.501f))
@@ -855,7 +2366,7 @@ public class SpiderLogic : MonoBehaviour
             if (currentWallCollideMisses == 2)
             {
                 Vector3 wallFloatPoint = this.transform.position;
-                
+
                 Vector2 wallEdge = new Vector2((currentWall.transform.lossyScale.x * 0.5f), (currentWall.transform.lossyScale.y * 0.5f));
 
                 wallFloatPoint = new Vector3(this.transform.position.x + ((0.5f * Mathf.Cos((currentWall.transform.rotation.eulerAngles.y - 90) * toDegrees)) * Mathf.Cos(currentWall.transform.rotation.eulerAngles.x * toDegrees)), this.transform.position.y + (0.5f * -Mathf.Sin(currentWall.transform.rotation.eulerAngles.x * toDegrees)), this.transform.position.z + ((0.5f * -Mathf.Sin((currentWall.transform.rotation.eulerAngles.y - 90) * toDegrees)) * Mathf.Cos(currentWall.transform.rotation.eulerAngles.x * toDegrees)));
@@ -865,11 +2376,11 @@ public class SpiderLogic : MonoBehaviour
                 float cylindricalMagnitude = Vector2.Distance(new Vector2(wallFloatPoint.x, wallFloatPoint.z), new Vector2(currentWall.transform.position.x, currentWall.transform.position.z));
 
                 wallFloatPoint = new Vector3(wallFloatPoint.x - currentWall.transform.position.x, wallFloatPoint.y - currentWall.transform.position.y, wallFloatPoint.z - currentWall.transform.position.z);
-                
+
                 float newAngle = (Mathf.Atan2(wallFloatPoint.z, wallFloatPoint.x) * Mathf.Rad2Deg) + currentWall.transform.rotation.eulerAngles.y;
 
                 wallFloatPoint = new Vector3(Mathf.Cos(newAngle * toDegrees) * cylindricalMagnitude, wallFloatPoint.y, Mathf.Sin(newAngle * toDegrees) * cylindricalMagnitude);
-                
+
                 newAngle = (Mathf.Atan2(wallFloatPoint.y, wallFloatPoint.z) * Mathf.Rad2Deg) + (90 - currentWall.transform.rotation.eulerAngles.x);
 
                 if (wallFloatPoint.x >= 0)
@@ -889,9 +2400,9 @@ public class SpiderLogic : MonoBehaviour
                 if (wallFloatPoint.x > 0)
                 {
                     wallFloatPoint = new Vector3(wallFloatPoint.x, wallFloatPoint.y, wallFloatPoint.z - wallFloatPoint.z - wallFloatPoint.z);
-                    
+
                     newAngle = (Mathf.Atan2(wallFloatPoint.z, wallFloatPoint.x) * Mathf.Rad2Deg) - currentWall.transform.rotation.eulerAngles.z;
-                    
+
                     wallFloatPoint = new Vector3(Mathf.Abs(Mathf.Cos(newAngle * toDegrees) * magnitude), wallFloatPoint.y, Mathf.Abs((Mathf.Sin(newAngle * toDegrees) * magnitude) - 0.25f));
 
                     if (!((wallFloatPoint.x - wallEdge.x) <= 0.5f && (wallFloatPoint.z - wallEdge.y) <= 0.2f))
@@ -904,7 +2415,7 @@ public class SpiderLogic : MonoBehaviour
                 else
                 {
                     newAngle = (Mathf.Atan2(wallFloatPoint.z, wallFloatPoint.x) * Mathf.Rad2Deg) - currentWall.transform.rotation.eulerAngles.z;
-                    
+
                     wallFloatPoint = new Vector3(Mathf.Abs(Mathf.Cos(newAngle * toDegrees) * magnitude), wallFloatPoint.y, Mathf.Abs((Mathf.Sin(newAngle * toDegrees) * magnitude) - 0.25f));
 
                     if (!((wallFloatPoint.x - wallEdge.x) <= 0.5f && (wallFloatPoint.z - wallEdge.y) <= 0.2f))
@@ -935,6 +2446,7 @@ public class SpiderLogic : MonoBehaviour
                     if (t.GetComponent<SurfaceLogic>().surfaceType == 1) //wall surface type
                     {
                         againstWall = true;
+                        outcome = 1;
                         float wallLateralSlidePercentage = 1f - ((((hit.point.x - this.transform.position.x) * (hit.point.x - this.transform.position.x)) + ((hit.point.z - this.transform.position.z) * (hit.point.z - this.transform.position.z))) / ((0.5f + flankingSpeed) * (0.5f + flankingSpeed)));
 
                         float wallLateralSlideStrength = Mathf.Sin(((facingAngle + (90 - strafeAngle)) - t.rotation.eulerAngles.y) * toDegrees);
@@ -965,6 +2477,7 @@ public class SpiderLogic : MonoBehaviour
                         if (t.GetComponent<SurfaceLogic>().surfaceType == 1) //wall surface type
                         {
                             againstWall = true;
+                            outcome = 1;
                             float wallLateralSlidePercentage = 1f - ((((hit.point.x - this.transform.position.x) * (hit.point.x - this.transform.position.x)) + ((hit.point.z - this.transform.position.z) * (hit.point.z - this.transform.position.z))) / ((0.5f + flankingSpeed) * (0.5f + flankingSpeed)));
 
                             float wallLateralSlideStrength = Mathf.Sin(((facingAngle + (90 - strafeAngle)) - t.rotation.eulerAngles.y) * toDegrees);
@@ -994,5 +2507,7 @@ public class SpiderLogic : MonoBehaviour
             forwardSpeed = wallSlideForwardSpeed;
             horizontalSpeed = wallSlideHorizontalSpeed;
         }
+
+        return outcome;
     }
 }

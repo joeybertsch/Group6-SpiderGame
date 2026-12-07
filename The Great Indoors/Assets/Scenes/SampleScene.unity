@@ -172,6 +172,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &12465501
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -297,6 +307,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &18881436
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -422,6 +442,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &27460066
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -547,6 +577,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &40546563
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -658,6 +698,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &50813867
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -797,6 +847,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &53960767
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -922,6 +982,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &65416690
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1123,6 +1193,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &86315629
 GameObject:
   m_ObjectHideFlags: 0
@@ -1210,6 +1290,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &94361875
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1321,6 +1411,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &156585492
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1460,6 +1560,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &170461722
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1585,6 +1695,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &191804868
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1710,6 +1830,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &221960971
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1821,6 +1951,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &232375429
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1960,6 +2100,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &236409976
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2085,6 +2235,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &240131739
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2196,6 +2356,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &247130474
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2335,6 +2505,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &249980409
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2460,6 +2640,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &258712581
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2571,6 +2761,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &271667629
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2786,6 +2986,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &302408824
 GameObject:
   m_ObjectHideFlags: 0
@@ -2871,6 +3081,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &317168133
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3072,6 +3292,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &339352539
 GameObject:
   m_ObjectHideFlags: 0
@@ -3121,6 +3351,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &339352542
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3246,6 +3486,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &350035595
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3371,6 +3621,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &360412932
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3572,6 +3832,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &381544743
 GameObject:
   m_ObjectHideFlags: 0
@@ -3607,6 +3877,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &381544745
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3732,6 +4012,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &386941547
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3871,6 +4161,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &397264290
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3996,6 +4296,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &412825494
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4121,6 +4431,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &430359793
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4322,6 +4642,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &448379386
 GameObject:
   m_ObjectHideFlags: 0
@@ -4371,6 +4701,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &448379389
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4496,6 +4836,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &453161567
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4697,6 +5047,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &479819739
 GameObject:
   m_ObjectHideFlags: 0
@@ -4732,6 +5092,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &479819741
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4907,6 +5277,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &496095340
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5032,6 +5412,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &498095282
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5157,6 +5547,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &510382113
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5304,6 +5704,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &525803807
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5443,6 +5853,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &528258371
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5568,6 +5988,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &541712430
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5693,6 +6123,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &547827339
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5818,6 +6258,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &551196903
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5943,6 +6393,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &563657890
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6068,6 +6528,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &580155189
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6269,6 +6739,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &594924191
 GameObject:
   m_ObjectHideFlags: 0
@@ -6318,6 +6798,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &594924194
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6443,6 +6933,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &609219786
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6568,6 +7068,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &625198166
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6769,6 +7279,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &647110327
 GameObject:
   m_ObjectHideFlags: 0
@@ -6818,6 +7338,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &647110330
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6930,6 +7460,79 @@ Transform:
   m_Father: {fileID: 86315630}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &655479636
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8177149596206113425, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: debugShowBounds
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -89.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_RootOrder
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113426, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177149596206113429, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
+      propertyPath: m_Name
+      value: DeathArea(BoundingBox)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 097b6905a45bbb44d930bf2d73fbf302, type: 3}
 --- !u!1 &663209266
 GameObject:
   m_ObjectHideFlags: 0
@@ -6979,6 +7582,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &663209269
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7104,6 +7717,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &665977206
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7229,6 +7852,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &678148550
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7385,6 +8018,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &694812043
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7510,6 +8153,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &703475551
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7727,6 +8380,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &708423418
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7852,6 +8515,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &716885322
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7977,6 +8650,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &754855507
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8178,6 +8861,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &762199432
 GameObject:
   m_ObjectHideFlags: 0
@@ -8227,6 +8920,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &762199435
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8338,6 +9041,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &782628006
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8477,6 +9190,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &794014708
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8602,6 +9325,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &821915276
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8803,117 +9536,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
---- !u!1 &829540261
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
+--- !u!1 &829540261 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 7289995218882967100, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+  m_PrefabInstance: {fileID: 7289995219668398489}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 829540265}
-  - component: {fileID: 829540264}
-  - component: {fileID: 829540263}
-  - component: {fileID: 829540262}
-  - component: {fileID: 829540266}
-  m_Layer: 0
-  m_Name: Spider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!65 &829540262
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829540261}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &829540263
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829540261}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &829540264
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829540261}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &829540265
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829540261}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.41, y: 1.7, z: -13.09}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children:
-  - {fileID: 1800335721}
-  m_Father: {fileID: 0}
-  m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &829540266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829540261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f444005a2016b74e8c133ed5d13903e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  facingAngle: 0
-  strafeAngle: 0
 --- !u!1 &870208385
 GameObject:
   m_ObjectHideFlags: 0
@@ -8999,6 +9636,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &881981217
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9124,6 +9771,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &885305466
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9249,6 +9906,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &900607558
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9488,6 +10155,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &952084373
 GameObject:
   m_ObjectHideFlags: 0
@@ -9523,6 +10200,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &952084375
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9662,6 +10349,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &953088541
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9850,6 +10547,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 829540261}
+  locked: 0
+  noSpin: 0
 --- !u!1 &963738044
 GameObject:
   m_ObjectHideFlags: 0
@@ -9885,6 +10584,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &963738046
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10232,6 +10941,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &979456668
 GameObject:
   m_ObjectHideFlags: 0
@@ -10268,75 +10987,6 @@ Transform:
   m_Father: {fileID: 911620655}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &981974507
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 829540265}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.342
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.293
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.056
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 600
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-      propertyPath: m_Name
-      value: TheGreatIndoorsSpider
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
 --- !u!1 &1028899837
 GameObject:
   m_ObjectHideFlags: 0
@@ -10386,6 +11036,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1028899840
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10511,6 +11171,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1055173470
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10622,6 +11292,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1071695954
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10833,6 +11513,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1087202779
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10958,6 +11648,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1129094753
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11083,6 +11783,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1131398348
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11244,6 +11954,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1139775584
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11369,6 +12089,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1143966054
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11494,6 +12224,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1150084144
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11619,6 +12359,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1151479895
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11777,6 +12527,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1193587559
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11960,6 +12720,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1223672682
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12099,6 +12869,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1239248601
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12224,6 +13004,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1257022171
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12349,6 +13139,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1259628666
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12460,6 +13260,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1262817755
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12599,6 +13409,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1265514815
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12766,6 +13586,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1296979101
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12949,6 +13779,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1363233977
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13088,6 +13928,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1369378853
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13274,6 +14124,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1390820304
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13399,6 +14259,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1392455927
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13524,6 +14394,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1397905202
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13649,6 +14529,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1405054053
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13774,6 +14664,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1409768454
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13899,6 +14799,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1413085852
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14138,6 +15048,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1443120703
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14339,6 +15259,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1467707289
 GameObject:
   m_ObjectHideFlags: 0
@@ -14388,6 +15318,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1467707292
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14513,6 +15453,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1505171733
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14714,6 +15664,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1511133114
 GameObject:
   m_ObjectHideFlags: 0
@@ -14763,6 +15723,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1511133117
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14954,6 +15924,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1548936160
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15079,6 +16059,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1549262264
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15190,6 +16180,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1553619178
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15405,6 +16405,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1577176228
 GameObject:
   m_ObjectHideFlags: 0
@@ -15454,6 +16464,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1577176231
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15579,6 +16599,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1583143718
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15704,6 +16734,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1612039399
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15903,6 +16943,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1644333314
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16028,6 +17078,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1686309066
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16153,6 +17213,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1691734991
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16354,6 +17424,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1715685446
 GameObject:
   m_ObjectHideFlags: 0
@@ -16403,6 +17483,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1715685449
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16528,6 +17618,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1722156995
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16653,6 +17753,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1739385157
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16854,6 +17964,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1745866012
 GameObject:
   m_ObjectHideFlags: 0
@@ -16903,6 +18023,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1745866015
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17028,6 +18158,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1784590194
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17104,11 +18244,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1784590191}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1800335721 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1757ca7bf96acab40a2f9796992a8b15, type: 3}
-  m_PrefabInstance: {fileID: 981974507}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1813499983
 GameObject:
   m_ObjectHideFlags: 0
@@ -17158,6 +18293,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1813499986
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17283,6 +18428,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1830594934
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17484,6 +18639,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1839468299
 GameObject:
   m_ObjectHideFlags: 0
@@ -17609,6 +18774,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1847627825
 GameObject:
   m_ObjectHideFlags: 0
@@ -17680,6 +18855,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1847874422
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17819,6 +19004,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1848728779
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17944,6 +19139,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1855033773
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18145,6 +19350,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &1866879485
 GameObject:
   m_ObjectHideFlags: 0
@@ -18194,6 +19409,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1866879488
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18305,6 +19530,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1871397643
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18444,6 +19679,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1889594606
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18569,6 +19814,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1890150094
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18680,6 +19935,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1900617933
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18855,6 +20120,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1917309616
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18980,6 +20255,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1922425792
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19141,6 +20426,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1942563705
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19266,6 +20561,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1970730443
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19391,6 +20696,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &1978270544
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19552,6 +20867,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2016995000
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19677,6 +21002,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2022917692
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19802,6 +21137,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2027251045
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19927,6 +21272,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2035118827
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20052,6 +21407,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2039666209
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20253,6 +21618,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &2073919830
 GameObject:
   m_ObjectHideFlags: 0
@@ -20302,6 +21677,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 2
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2073919833
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20427,6 +21812,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2081316773
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20538,6 +21933,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2087993089
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20753,6 +22158,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &2092317125
 GameObject:
   m_ObjectHideFlags: 0
@@ -20878,6 +22293,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &2096835212
 GameObject:
   m_ObjectHideFlags: 0
@@ -21003,6 +22428,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &2115171256
 GameObject:
   m_ObjectHideFlags: 0
@@ -21128,6 +22563,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 0
   autoGenerateStandardSurfaceTypes: 0
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!1 &2122956462
 GameObject:
   m_ObjectHideFlags: 0
@@ -21177,6 +22622,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   surfaceType: 1
   autoGenerateStandardSurfaceTypes: 1
+  limitPlayerGrappleDistance: 0
+  maxAllowedGrappleDistance: 0
+  preventReelingInSwingBufferPeriod: 0
+  preventReelingWhileSwinging: 0
+  limitReelLineMinDistance: 0
+  maxPreventReelingLineDistance: 0
+  forbidPlayerStandardReeling: 0
+  forbidPlayerSwinging: 0
+  forbidPlayerFullReelIn: 0
+  forbidPlayerGrappleInFullReelIn: 0
 --- !u!65 &2122956465
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21289,3 +22744,72 @@ Transform:
   m_Father: {fileID: 86315630}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7289995219668398489
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -13.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967088, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967091, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: currentSpawnX
+      value: -4.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967091, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: currentSpawnY
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967091, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: currentSpawnZ
+      value: -13.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289995218882967100, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}
+      propertyPath: m_Name
+      value: Spider
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0f24c995a05a504e993fa877eb47e59, type: 3}

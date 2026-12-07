@@ -2,9 +2,25 @@
 Use W, A, S, and D to walk around
 
 
-- Looking - 
+- Looking -
 Use the Mouse Horizontal and Vertical Axis to look around
 
 
 - Jumping -
 Use the Spacebar to jump
+
+
+- Grappling -
+Aim the Mouse and use the Left Mouse Button to connect a web grapple line to a surface
+
+
+- Pulling -
+Use the Right Mouse Button to pull your web grapple line to disconnect it from a surface
+
+
+- Reeling -
+Use the Spacebar with a web grapple line active to reel it in and close the distance between yourself and the grapple hit pivot point
+
+
+- Swinging -
+Use W and A while swinging to lean into a direction and increase the speed of your swing or use the Spacebar to reel in your grapple line while swinging

@@ -3,6 +3,9 @@
 public class MouseAimCamera : MonoBehaviour
 {
     public GameObject target;
+    public bool locked;
+    public bool noSpin;
+
     float XRotateSpeed = 0.9f;
     float YRotateSpeed = 0.8f;
 
@@ -10,9 +13,13 @@ public class MouseAimCamera : MonoBehaviour
 
     Vector3 cameraOffset;
 
+    float desiredAngle;
+
     // Start is called before the first frame update
     void Start()
     {
+        locked = false;
+        noSpin = false;
         cameraOffset = new Vector3(0.0f, 1.4f, -7.0f);
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -24,10 +31,14 @@ public class MouseAimCamera : MonoBehaviour
     {
         float horizontal = Input.GetAxis("Mouse X") * XRotateSpeed;
         float vertical = Input.GetAxis("Mouse Y") * YRotateSpeed;
-        
+
         cameraPitch += vertical;
-        target.GetComponent<SpiderLogic>().facingAngle += horizontal;
-        target.transform.Rotate(0, horizontal, 0);
+
+        if (!locked)
+        {
+            target.GetComponent<SpiderLogic>().facingAngle += horizontal;
+            target.transform.Rotate(0, horizontal, 0);
+        }
 
         if (cameraPitch > 80f)
         {
@@ -41,8 +52,11 @@ public class MouseAimCamera : MonoBehaviour
 
         Vector3 focus = new Vector3(target.transform.position.x, target.transform.position.y, target.transform.position.z + 4.0f);
 
-        float desiredAngle = target.transform.eulerAngles.y;
-        
+        if (!noSpin)
+        {
+            desiredAngle = target.transform.eulerAngles.y;
+        }
+
         Quaternion rotation = Quaternion.Euler(-cameraPitch, desiredAngle, 0);
 
         focus = target.transform.position + (rotation * (focus - target.transform.position));
