@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,7 +11,6 @@ public class GameplayMenuManager : MonoBehaviour
 
     public string nextLevelName;
 
-    private SpiderLogic spider;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisibility;
     
@@ -27,18 +26,7 @@ public class GameplayMenuManager : MonoBehaviour
     // Checks if the player wants to pause
     void Update()
     {
-        // Reuse the existing player's reported win/death states.
-        if (!spider) spider = FindObjectOfType<SpiderLogic>();
-        if (spider && spider.won)
-        {
-            if (!winMenu.activeSelf) ShowWinMenu();
-            return;
-        }
-        if (spider && spider.dead)
-        {
-            if (!deathMenu.activeSelf) ShowDeathMenu();
-            return;
-        }
+        // Temporary controls for testing menus
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (deathMenu.activeSelf || winMenu.activeSelf)

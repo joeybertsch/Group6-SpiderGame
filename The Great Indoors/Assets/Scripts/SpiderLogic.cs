@@ -10,6 +10,8 @@ public class SpiderLogic : MonoBehaviour
     float swingingEndEasingDecelerationDividend = (((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f)) / Mathf.Exp(1f));
     float swingingEndEasingDecelerationDivisor = ((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f));
 
+    public GameplayMenuManager menuManager;
+
     public GameObject webGrappleLine;
 
     GameObject friendlySpider;
@@ -82,6 +84,8 @@ public class SpiderLogic : MonoBehaviour
     int swingingState;
     int swingingReelBufferTimer;
 
+    int menuWaitTimer;
+
     float forwardSpeed;
     float horizontalSpeed;
     float wallSlideForwardSpeed;
@@ -134,6 +138,7 @@ public class SpiderLogic : MonoBehaviour
         swingingLeanSpeed = 0f;
         swingingState = 0;
         swingingReelBufferTimer = 100;
+        menuWaitTimer = 300;
         forwardSpeed = 0f;
         horizontalSpeed = 0f;
         wallSlideForwardSpeed = 0f;
@@ -1926,7 +1931,15 @@ public class SpiderLogic : MonoBehaviour
                     }
                 }
 
-                Debug.Log("You Died");
+                if (menuWaitTimer > 0)
+                {
+                    menuWaitTimer--;
+                }
+                else
+                {
+                    menuManager.ShowDeathMenu();
+                }
+                
                 break;
             case 11: // won (The player has completed their current level objective)
 
@@ -1944,7 +1957,15 @@ public class SpiderLogic : MonoBehaviour
                     this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, this.transform.rotation.eulerAngles.y + 1f, this.transform.rotation.eulerAngles.z);
                 }
 
-                Debug.Log("You Won");
+                if (menuWaitTimer > 0)
+                {
+                    menuWaitTimer--;
+                }
+                else
+                {
+                    menuManager.ShowWinMenu();
+                }
+
                 break;
         }
 

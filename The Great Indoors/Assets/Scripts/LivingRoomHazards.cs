@@ -9,6 +9,8 @@ public sealed class LivingRoomHazards : MonoBehaviour
     public Transform room;
     public Transform[] drinks, speakers;
     public Transform spiderModel, finishShelf;
+    public RuntimeAnimatorController spiderAnimator;
+    public bool enablePlaytestController = true;
     [Header("Spills (world units)")]
     [Range(0.7f, 1.8f)] public float spillSize = 1.15f;
     public float spillContactHeight = 0.32f;
@@ -17,18 +19,14 @@ public sealed class LivingRoomHazards : MonoBehaviour
     public float waveRange = 19f, waveHalfAngle = 57f, waveThickness = 2.0f;
     public float waveHeight = 3.2f;
     public bool playBassSound = true;
-    [Header("Hazard Sounds")]
-    public AudioClip spillSplashSound;
-    public AudioClip speakerPulseSound;
-    [Range(0f, 1f)] public float spillSplashVolume = 0.85f;
-    [Range(0f, 1f)] public float speakerPulseVolume = 0.65f;
-    AudioSource splashAudio;
     const string GeneratedName = "Level 2 hazard effects (generated)";
     GameObject generated;
     Material coffee, water, waveMaterial;
     readonly List<Spill> spills = new List<Spill>();
     readonly List<SpeakerWave> waves = new List<SpeakerWave>();
+    LivingRoomTraversal traversal;
     SpiderLogic legacy;
+    Transform player;
     float started;
     class Spill { public Mesh mesh; public Bounds bounds; public Vector3[] points; public int[] triangles; }
     class SpeakerWave {
@@ -37,16 +35,12 @@ public sealed class LivingRoomHazards : MonoBehaviour
     }
 
     void Start(){
-        legacy = FindObjectOfType<SpiderLogic>();
-        if (!spillSplashSound)
-            spillSplashSound = Resources.Load<AudioClip>("LevelSounds/SpillSplash");
-        if (!speakerPulseSound)
-            speakerPulseSound = Resources.Load<AudioClip>("LevelSounds/SpeakerPulse");
-        splashAudio = gameObject.AddComponent<AudioSource>();
-        splashAudio.playOnAwake = false;
-        splashAudio.spatialBlend = 0f;
-        splashAudio.ignoreListenerPause = true;
         Generate(false);
+        traversal = FindObjectOfType<LivingRoomTraversal>();
+        legacy = FindObjectOfType<SpiderLogic>();
+        if (traversal && traversal.enabled) player = traversal.transform;
+        else if (legacy && legacy.enabled) player = legacy.transform;
+        else if (enablePlaytestController) SetupPlayer();
         started = Time.time;
     }
 
@@ -61,10 +55,28 @@ public sealed class LivingRoomHazards : MonoBehaviour
     }
     bool IsProp(Transform t){
         if (spiderModel && (t == spiderModel || t.IsChildOf(spiderModel))) return true;
-        if (t.GetComponentInParent<SpiderLogic>()) return true;
         foreach (Transform p in drinks) if (p && (t == p || t.IsChildOf(p))) return true;
         foreach (Transform p in speakers) if (p && (t == p || t.IsChildOf(p))) return true;
         return false;
+    }
+    // Preserve authored colliders; only supply missing colliders for imported meshes during Play.
+    void AddMissingColliders(){
+        if (!room) return;
+        foreach (MeshFilter mf in room.GetComponentsInChildren<MeshFilter>(false)) {
+            if (!mf.sharedMesh || !mf.GetComponent<MeshRenderer>() || IsProp(mf.transform)) continue;
+            if (mf.GetComponent<Collider>()) continue;
+            MeshCollider mc = mf.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = mf.sharedMesh;
+        }
+        foreach (Transform t in drinks) AddPropColliders(t);
+        foreach (Transform t in speakers) AddPropColliders(t);
+        Physics.SyncTransforms();
+    }
+    static void AddPropColliders(Transform t){
+        if (!t) return;
+        foreach (MeshFilter mf in t.GetComponentsInChildren<MeshFilter>(false)){
+            if (!mf.sharedMesh || mf.GetComponent<Collider>()) continue;
+            var c = mf.gameObject.AddComponent<MeshCollider>(); c.sharedMesh = mf.sharedMesh;
+        }
     }
     bool FindSurface(Vector3 at, float referenceY, float above, float below, out RaycastHit chosen){
         chosen = new RaycastHit(); float best = float.PositiveInfinity;
@@ -113,6 +125,7 @@ public sealed class LivingRoomHazards : MonoBehaviour
         if (!room) room = transform;
         if (drinks == null) drinks = new Transform[0];
         if (speakers == null) speakers = new Transform[0];
+        if (!preview) AddMissingColliders();
         Physics.SyncTransforms();
         spills.Clear(); waves.Clear();
         generated = new GameObject(GeneratedName); generated.transform.SetParent(transform, false);
@@ -179,13 +192,10 @@ public sealed class LivingRoomHazards : MonoBehaviour
             var lr=line.AddComponent<LineRenderer>();lr.useWorldSpace=true;lr.positionCount=35;lr.sharedMaterial=waveMaterial;lr.startWidth=lr.endWidth=.23f;lr.numCapVertices=3;
             w.lines[k]=lr;lr.enabled=false;
         }
-        if(!preview&&playBassSound&&speakerPulseSound){
-            w.audio=g.AddComponent<AudioSource>();g.transform.position=origin;
-            w.audio.playOnAwake=false;w.audio.spatialBlend=1f;
-            w.audio.minDistance=8f;w.audio.maxDistance=40f;
-            w.audio.rolloffMode=AudioRolloffMode.Linear;
-            w.audio.volume=speakerPulseVolume;
-            w.audio.clip=speakerPulseSound;
+        if(!preview&&playBassSound){
+            w.audio=g.AddComponent<AudioSource>();g.transform.position=origin;w.audio.playOnAwake=false;w.audio.spatialBlend=1f;w.audio.minDistance=4;w.audio.maxDistance=36;w.audio.volume=.45f;
+            const int rate=22050;var samples=new float[rate/3];for(int i=0;i<samples.Length;i++){float t=i/(float)rate;samples[i]=Mathf.Sin(2*Mathf.PI*(65*t-18*t*t))*Mathf.Sin(Mathf.PI*i/(samples.Length-1))*Mathf.Exp(-4*t)*.65f;}
+            var clip=AudioClip.Create("Speaker bass pulse",samples.Length,1,rate,false);clip.SetData(samples,0);w.audio.clip=clip;
         }
         waves.Add(w);
         if(preview) DrawWave(w,Mathf.Min(waveRange*.5f,8f),new Color(1f,.57f,.12f,1f),true);
@@ -212,26 +222,16 @@ public sealed class LivingRoomHazards : MonoBehaviour
         return false;
     }
     bool TryFeet(out Vector3 feet){
-        feet = Vector3.zero;
-        if (!legacy) legacy = FindObjectOfType<SpiderLogic>();
-        if (!legacy || !legacy.isActiveAndEnabled || legacy.dead || legacy.won) return false;
-        // SpiderLogic positions its root half a unit above the supporting surface.
-        feet = legacy.transform.position - legacy.transform.up * .5f;
-        return true;
+        feet=Vector3.zero;
+        if(!player){traversal=FindObjectOfType<LivingRoomTraversal>();legacy=FindObjectOfType<SpiderLogic>();if(traversal&&traversal.enabled)player=traversal.transform;else if(legacy&&legacy.enabled)player=legacy.transform;}
+        if(!player)return false;
+        feet=traversal&&traversal.enabled?traversal.HazardFeet:player.position-Vector3.up*.12f;return true;
     }
     void Kill(string reason){
-        if (!legacy || !legacy.isActiveAndEnabled || legacy.dead || legacy.won) return;
-        // Only actual contact with a liquid spill produces the splash.
-        if (reason == "Liquid spill" && splashAudio && spillSplashSound)
-            splashAudio.PlayOneShot(spillSplashSound, spillSplashVolume);
-        legacy.dead = true;
-        // Use the existing menu, if the level has the group's gameplay menu prefab.
-        var menu = FindObjectOfType<GameplayMenuManager>();
-        if (menu && menu.isActiveAndEnabled && menu.deathMenu && menu.winMenu && menu.pauseMenu)
-            menu.ShowDeathMenu();
+        if(traversal&&traversal.enabled)traversal.KillFromHazard(reason);
+        else if(legacy&&legacy.enabled&&!legacy.won)legacy.dead=true;
     }
     void LateUpdate(){
-        if (Time.timeScale == 0f) return;
         Vector3 foot;bool hasPlayer=TryFeet(out foot);
         if(hasPlayer){foreach(var s in spills){if(Touches(s,foot)||Touches(s,foot+Vector3.right*.22f)||Touches(s,foot-Vector3.right*.22f)||Touches(s,foot+Vector3.forward*.22f)||Touches(s,foot-Vector3.forward*.22f)){Kill("Liquid spill");hasPlayer=false;break;}}}
         float quiet=Mathf.Max(.5f,quietSeconds),warn=Mathf.Max(.2f,warningSeconds),active=Mathf.Max(.2f,waveSeconds),cycle=quiet+warn+active;
@@ -249,5 +249,29 @@ public sealed class LivingRoomHazards : MonoBehaviour
             float previous=Mathf.Max(0,radius-(waveRange-1f)*Time.deltaTime/active);
             if(distance>=previous-waveThickness&&distance<=radius+.5f){Kill("Speaker sound wave");hasPlayer=false;}
         }
+    }
+    // The uploaded scene has a model-only spider. Use its exact visual and scale for a test player.
+    void SetupPlayer(){
+        if(!spiderModel){Debug.LogWarning("No spider model assigned for hazard testing.",this);return;}
+        Bounds b;if(!TryBounds(spiderModel,out b))return;
+        Vector3 start=new Vector3(b.center.x,b.min.y,b.center.z);RaycastHit h;
+        if(FindSurface(start,b.min.y,1.5f,9f,out h))start.y=h.point.y+.06f;
+        var root=new GameObject("Spider - Level 2 test player");root.transform.position=start;
+        // Reparent only in Play mode, preserving the original world-space visual dimensions.
+        spiderModel.SetParent(root.transform,true);spiderModel.position+=start-new Vector3(b.center.x,b.min.y,b.center.z);
+        foreach(Transform t in root.GetComponentsInChildren<Transform>(true))t.gameObject.layer=2;
+        foreach(Collider c in root.GetComponentsInChildren<Collider>(true))c.enabled=false;
+        Animator anim=spiderModel.GetComponentInChildren<Animator>();if(anim&&spiderAnimator){anim.runtimeAnimatorController=spiderAnimator;anim.applyRootMotion=false;}
+        var body=root.AddComponent<CharacterController>();body.radius=.35f;body.height=1f;body.center=Vector3.up*.5f;body.skinWidth=.045f;body.stepOffset=.2f;
+        var move=root.AddComponent<LivingRoomTraversal>();move.body=body;move.animator=anim&&anim.runtimeAnimatorController?anim:null;move.view=Camera.main;move.footOffset=0;move.speed=21f;move.jumpHeight=15.5f;move.gravity=23f;
+        var spawn=Effect("Checkpoint - original start").transform;spawn.position=start;
+        var cps=new List<Transform>{spawn};
+        // The user's named finish shelf is retained; no guessed intermediate checkpoints in spill zones.
+        Bounds end;if(TryBounds(finishShelf,out end)){
+            Vector3 p=new Vector3(end.center.x,end.max.y,end.center.z);RaycastHit top;
+            if(FindSurface(p,end.max.y,.4f,1.5f,out top))p.y=top.point.y;
+            var f=Effect("Checkpoint - Finish").transform;f.position=p;cps.Add(f);
+        }
+        move.checkpoints=cps.ToArray();move.initialYaw=0f;move.useCheckpointHeading=false;traversal=move;player=root.transform;
     }
 }
