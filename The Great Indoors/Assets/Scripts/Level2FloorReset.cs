@@ -27,8 +27,9 @@ public sealed class Level2FloorReset : MonoBehaviour
 
         // SpiderLogic places the root 0.5 units above a landed-on surface.
         // All furniture platforms are above the actual room floor.
-        if (spider.transform.position.y > floor.bounds.max.y +
-            playerGroundOffset + contactTolerance) return;
+        // The decorative room floor may have its collider disabled once authored surfaces are added.
+        float floorTop = floor.transform.TransformPoint(floor.center + Vector3.up * floor.size.y * .5f).y;
+        if (spider.transform.position.y > floorTop + playerGroundOffset + contactTolerance) return;
 
         resetting = true;
         Time.timeScale = 1f;

@@ -71,7 +71,9 @@ public sealed class LivingRoomHazards : MonoBehaviour
         Vector3 start = new Vector3(at.x, referenceY + above, at.z);
         foreach (RaycastHit h in Physics.RaycastAll(start, Vector3.down, above + below, ~(1 << 2), QueryTriggerInteraction.Ignore)){
             if (!h.collider || h.normal.y < .65f || IsProp(h.collider.transform)) continue;
-            if (!room || !h.collider.transform.IsChildOf(room)) continue;
+            // Also accept Ben's authored Surface prefabs outside the visual room hierarchy.
+            if ((!room || !h.collider.transform.IsChildOf(room)) &&
+                !h.collider.GetComponent<SurfaceLogic>()) continue;
             float d = Mathf.Abs(h.point.y - referenceY);
             if (d < best) { best = d; chosen = h; }
         }
@@ -225,10 +227,7 @@ public sealed class LivingRoomHazards : MonoBehaviour
         if (reason == "Liquid spill" && splashAudio && spillSplashSound)
             splashAudio.PlayOneShot(spillSplashSound, spillSplashVolume);
         legacy.dead = true;
-        // Use the existing menu, if the level has the group's gameplay menu prefab.
-        var menu = FindObjectOfType<GameplayMenuManager>();
-        if (menu && menu.isActiveAndEnabled && menu.deathMenu && menu.winMenu && menu.pauseMenu)
-            menu.ShowDeathMenu();
+        // Ben's SpiderLogic opens the assigned Death Menu after its death sequence.
     }
     void LateUpdate(){
         if (Time.timeScale == 0f) return;

@@ -85,9 +85,7 @@ public sealed class Level2FinishFly : MonoBehaviour
         else foreach (Renderer renderer in GetComponentsInChildren<Renderer>()) renderer.enabled = false;
         StartCoroutine(PlayCompletionSounds());
         spider.won = true;
-        GameplayMenuManager menu = FindObjectOfType<GameplayMenuManager>();
-        if (menu && menu.isActiveAndEnabled && menu.winMenu && menu.deathMenu && menu.pauseMenu)
-            menu.ShowWinMenu();
+        // Ben's SpiderLogic handles the victory animation and opens the assigned Win Menu.
     }
 
     IEnumerator PlayCompletionSounds()
