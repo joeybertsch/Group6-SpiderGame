@@ -15,6 +15,12 @@ EditorBuildSettings:
     path: Assets/Scenes/KitchenLevelScene.unity
     guid: 9793c7136b195fb45af5e50c1b7ecd77
   - enabled: 1
-    path: Assets/Scenes/Level2.unity
+    path: 
     guid: 51635ffdeb715524ebc638fe29e2854c
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 4af5ad5bf1d14b9c9836f156df571631
+  - enabled: 1
+    path: Assets/Scenes/BathroomLevelScene.unity
+    guid: 81df4104445b552ea7095c3fb56deb4b
   m_configObjects: {}

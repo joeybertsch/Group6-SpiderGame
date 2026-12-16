@@ -18,6 +18,7 @@ public sealed class Level2FinishFly : MonoBehaviour
     private AudioSource completionAudio;
     private SpiderLogic spider;
     private Vector3 visualHome;
+    public bool PickupEnabled { get; set; } = true;
     private bool eaten;
     private bool ready;
 
@@ -75,6 +76,7 @@ public sealed class Level2FinishFly : MonoBehaviour
         if (!ready || eaten || Time.timeScale == 0f) return;
         visual.localPosition = visualHome + Vector3.up *
             (Mathf.Sin(Time.time * hoverFrequency * Mathf.PI * 2f) * hoverAmplitude);
+        if (!PickupEnabled) return;
         if (!spider) spider = FindObjectOfType<SpiderLogic>();
         if (!spider || !spider.isActiveAndEnabled || spider.dead || spider.won) return;
         Vector3 point = transform.position + Vector3.up *

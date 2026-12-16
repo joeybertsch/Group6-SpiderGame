@@ -36,6 +36,10 @@ public class SpiderLogic : MonoBehaviour
     float gravity;
     float downwardVelocity;
     int playState;
+    public int BathWebMotion => webGrappleRetracting ? 0 : playState == 9 ? 2 : (playState == 6 || playState == 7) ? 1 : 0;
+    public GameObject BathAnchor => playState == 7 ? grappleSecondarySurface : grappleSurface;
+    public bool BathGrounded => playState == 0;
+    public Vector3? GrappleTakeoff { get; set; }
 
     bool againstWall;
     GameObject currentWall;
@@ -322,7 +326,11 @@ public class SpiderLogic : MonoBehaviour
                     grapplePivot = new Vector3(hit.point.x - (((-0.5f) * -Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))), hit.point.y - ((-0.4f) * Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.x * toDegrees)), hit.point.z - (((-0.5f) * -Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))));
                     grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
                     float distanceCheck = Vector3.Distance(grappleStart, grapplePivot);
-                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance && (grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance > 0) && (distanceCheck <= grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance)))
+                    SurfaceLogic targetFace = grappleSurface.GetComponent<SurfaceLogic>();
+                    if (GrappleTakeoff.HasValue)
+                        distanceCheck = Mathf.Max(distanceCheck, Vector3.Distance(GrappleTakeoff.Value, grapplePivot));
+                    if (targetFace && (!targetFace.limitPlayerGrappleDistance ||
+                        (targetFace.maxAllowedGrappleDistance > 0f && distanceCheck <= targetFace.maxAllowedGrappleDistance)))
                     {
                         spiderAnimationPlayer.cueAnimAttacking = true;
                         grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineConnected();
