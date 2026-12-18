@@ -11,14 +11,17 @@ public class GameplayMenuManager : MonoBehaviour
 
     public string nextLevelName;
 
-    private SpiderLogic spider;
+    //private SpiderLogic spider;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisibility;
-    
-    
+
+    Camera camera;
+
+
     // Hides the pause menu when the level starts
     void Start()
     {
+        camera = Camera.main;
         pauseMenu.SetActive(false);
         deathMenu.SetActive(false);
         winMenu.SetActive(false);
@@ -28,17 +31,17 @@ public class GameplayMenuManager : MonoBehaviour
     void Update()
     {
         // Reuse the existing player's reported win/death states.
-        if (!spider) spider = FindObjectOfType<SpiderLogic>();
-        if (spider && spider.won)
-        {
-            if (!winMenu.activeSelf) ShowWinMenu();
-            return;
-        }
-        if (spider && spider.dead)
-        {
-            if (!deathMenu.activeSelf) ShowDeathMenu();
-            return;
-        }
+        //if (!spider) spider = FindObjectOfType<SpiderLogic>();
+        //if (spider && spider.won)
+        //{
+        //    if (!winMenu.activeSelf) ShowWinMenu();
+        //    return;
+        //}
+        //if (spider && spider.dead)
+        //{
+        //    if (!deathMenu.activeSelf) ShowDeathMenu();
+        //    return;
+        //}
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (deathMenu.activeSelf || winMenu.activeSelf)
@@ -59,6 +62,7 @@ public class GameplayMenuManager : MonoBehaviour
     //Pauses the game
     public void PauseGame()
     {
+        camera.GetComponent<MouseAimCamera>().stopped = true;
         previousCursorLock = Cursor.lockState;
         previousCursorVisibility = Cursor.visible;
 
@@ -71,6 +75,7 @@ public class GameplayMenuManager : MonoBehaviour
     //Death Menu
     public void ShowDeathMenu()
     {
+        camera.GetComponent<MouseAimCamera>().stopped = true;
         pauseMenu.SetActive(false);
         winMenu.SetActive(false);
         deathMenu.SetActive(true);
@@ -82,6 +87,7 @@ public class GameplayMenuManager : MonoBehaviour
     //Win Menu
     public void ShowWinMenu()
     {
+        camera.GetComponent<MouseAimCamera>().stopped = true;
         pauseMenu.SetActive(false);
         deathMenu.SetActive(false);
         winMenu.SetActive(true);
@@ -93,6 +99,7 @@ public class GameplayMenuManager : MonoBehaviour
     //Resume's the game
     public void ResumeGame()
     {
+        camera.GetComponent<MouseAimCamera>().stopped = false;
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         Cursor.lockState = previousCursorLock;

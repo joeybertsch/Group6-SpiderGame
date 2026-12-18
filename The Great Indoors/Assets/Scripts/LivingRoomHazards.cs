@@ -125,7 +125,7 @@ public sealed class LivingRoomHazards : MonoBehaviour
         if (preview){ coffee.hideFlags=HideFlags.DontSave; water.hideFlags=HideFlags.DontSave; waveMaterial.hideFlags=HideFlags.DontSave; }
         for (int i=0; i<drinks.Length; i++) if(drinks[i]) BuildSpill(drinks[i], i, preview);
         for (int i=0; i<speakers.Length; i++) if(speakers[i]) BuildSpeaker(speakers[i], i, preview);
-        Debug.Log("Living room hazards: " + spills.Count + " spills and " + waves.Count + " speaker waves generated.", this);
+        //Debug.Log("Living room hazards: " + spills.Count + " spills and " + waves.Count + " speaker waves generated.", this);
     }
     void BuildSpill(Transform drink, int index, bool preview){
         Bounds b; RaycastHit surface;

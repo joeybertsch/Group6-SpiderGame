@@ -119,10 +119,10 @@ MonoBehaviour:
     y: 30
     width: 1536
     height: 819
-  m_MinSize: {x: 911, y: 563}
-  m_MaxSize: {x: 22006, y: 14042}
+  m_MinSize: {x: 910, y: 563}
+  m_MaxSize: {x: 22005, y: 14021}
   vertical: 0
-  controlID: 983
+  controlID: 7580
 --- !u!114 &6
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -144,10 +144,10 @@ MonoBehaviour:
     y: 0
     width: 1224
     height: 819
-  m_MinSize: {x: 635, y: 563}
-  m_MaxSize: {x: 18005, y: 14042}
+  m_MinSize: {x: 634, y: 563}
+  m_MaxSize: {x: 18004, y: 14021}
   vertical: 1
-  controlID: 984
+  controlID: 7581
 --- !u!114 &7
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -170,10 +170,10 @@ MonoBehaviour:
     y: 0
     width: 1224
     height: 686.4
-  m_MinSize: {x: 635, y: 442}
-  m_MaxSize: {x: 18005, y: 10021}
+  m_MinSize: {x: 634, y: 442}
+  m_MaxSize: {x: 18004, y: 10000}
   vertical: 0
-  controlID: 985
+  controlID: 7582
 --- !u!114 &8
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_MinSize: {x: 202, y: 442}
   m_MaxSize: {x: 4002, y: 8042}
   vertical: 1
-  controlID: 986
+  controlID: 7583
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -493,14 +493,15 @@ MonoBehaviour:
   m_LastFolders:
   - Assets/Scenes
   m_LastFoldersGridSize: 16
-  m_LastProjectPath: C:\GitHub\Group6-SpiderGame\The Great Indoors
+  m_LastProjectPath: C:\Users\Brian\OneDrive\Desktop\Unity Projects\FixBathroom The
+    Great Indoors
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
-    m_SelectedIDs: 36500000
-    m_LastClickedID: 20534
-    m_ExpandedIDs: 000000002050000000ca9a3b
+    m_SelectedIDs: 567d0000
+    m_LastClickedID: 32086
+    m_ExpandedIDs: 000000003c7d00003e7d000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -528,7 +529,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 000000002050000000ca9a3b
+    m_ExpandedIDs: 000000003c7d00003e7d000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -572,7 +573,7 @@ MonoBehaviour:
       m_IsRenaming: 0
       m_OriginalEventType: 11
       m_IsRenamingFilename: 1
-      m_ClientGUIView: {fileID: 14}
+      m_ClientGUIView: {fileID: 8}
     m_CreateAssetUtility:
       m_EndAction: {fileID: 0}
       m_InstanceID: 0
@@ -612,9 +613,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 122effff
-      m_LastClickedID: -53742
-      m_ExpandedIDs: 162effffda33ffff
+      m_SelectedIDs: 
+      m_LastClickedID: 0
+      m_ExpandedIDs: 601dfbffd61efbff245efbff80b9fbff34c1fbff1879fcff5a86fcffecfefcff9404fdff461bfdff9021fdff8488fdffb617feff083bfeffcc6fffff1c350200
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -674,9 +675,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: -4.410194, y: 1.5549318, z: -12.940822}
+    m_Target: {x: 19.869942, y: 46.11638, z: -6.4725094}
     speed: 2
-    m_Value: {x: -4.410194, y: 1.5549318, z: -12.940822}
+    m_Value: {x: 19.869942, y: 46.11638, z: -6.4725094}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -723,20 +724,20 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.21019392, y: 0.018488262, z: -0.003972878, w: -0.97748744}
+    m_Target: {x: -0.1141744, y: -0.091338105, z: 0.010562257, w: -0.98923963}
     speed: 2
-    m_Value: {x: -0.21019392, y: 0.01848826, z: -0.003972878, w: -0.9774874}
+    m_Value: {x: -0.1141744, y: -0.091338105, z: 0.010562257, w: -0.98923963}
   m_Size:
-    m_Target: 13.020608
+    m_Target: 4.8376775
     speed: 2
-    m_Value: 13.020608
+    m_Value: 4.8376775
   m_Ortho:
     m_Target: 0
     speed: 2
     m_Value: 0
   m_CameraSettings:
-    m_Speed: 0.8856
-    m_SpeedNormalized: 0.44
+    m_Speed: 0.9453
+    m_SpeedNormalized: 0.47
     m_SpeedMin: 0.01
     m_SpeedMax: 2
     m_EasingEnabled: 1

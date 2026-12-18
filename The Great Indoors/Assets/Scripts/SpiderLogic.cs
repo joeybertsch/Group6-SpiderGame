@@ -10,6 +10,8 @@ public class SpiderLogic : MonoBehaviour
     float swingingEndEasingDecelerationDividend = (((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f)) / Mathf.Exp(1f));
     float swingingEndEasingDecelerationDivisor = ((90f * Mathf.Exp(1f)) / (Mathf.Exp(1f) - 1f));
 
+    public GameplayMenuManager menuManager;
+
     public GameObject webGrappleLine;
 
     GameObject friendlySpider;
@@ -36,6 +38,10 @@ public class SpiderLogic : MonoBehaviour
     float gravity;
     float downwardVelocity;
     int playState;
+    public int BathWebMotion => webGrappleRetracting ? 0 : playState == 9 ? 2 : (playState == 6 || playState == 7) ? 1 : 0;
+    public GameObject BathAnchor => playState == 7 ? grappleSecondarySurface : grappleSurface;
+    public bool BathGrounded => playState == 0;
+    public Vector3? GrappleTakeoff { get; set; }
 
     bool againstWall;
     GameObject currentWall;
@@ -81,6 +87,8 @@ public class SpiderLogic : MonoBehaviour
 
     int swingingState;
     int swingingReelBufferTimer;
+
+    int menuWaitTimer;
 
     float forwardSpeed;
     float horizontalSpeed;
@@ -134,6 +142,7 @@ public class SpiderLogic : MonoBehaviour
         swingingLeanSpeed = 0f;
         swingingState = 0;
         swingingReelBufferTimer = 100;
+        menuWaitTimer = 300;
         forwardSpeed = 0f;
         horizontalSpeed = 0f;
         wallSlideForwardSpeed = 0f;
@@ -288,6 +297,9 @@ public class SpiderLogic : MonoBehaviour
         forwardSpeed = (Mathf.Cos(facingAngle * toDegrees) * axisForwardSpeed) + (Mathf.Sin(facingAngle * toDegrees) * -axisHorizontalSpeed);
         horizontalSpeed = (Mathf.Sin(facingAngle * toDegrees) * axisForwardSpeed) + (Mathf.Cos(facingAngle * toDegrees) * axisHorizontalSpeed);
 
+        forwardSpeed *= (100f * Time.deltaTime);
+        horizontalSpeed *= (100f * Time.deltaTime);
+
         // Find the direction of the player's flanking speed vector
         // This will point in the direction of where the player is laterally trying to move to
         walkingDirection = new Vector3(0f, facingAngle + (90 - strafeAngle), 0f);
@@ -322,7 +334,11 @@ public class SpiderLogic : MonoBehaviour
                     grapplePivot = new Vector3(hit.point.x - (((-0.5f) * -Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))), hit.point.y - ((-0.4f) * Mathf.Sin(grappleSurface.transform.rotation.eulerAngles.x * toDegrees)), hit.point.z - (((-0.5f) * -Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.y * toDegrees)) * Mathf.Abs(Mathf.Cos(grappleSurface.transform.rotation.eulerAngles.x * toDegrees))));
                     grappleStart = new Vector3(this.transform.position.x, this.transform.position.y - 0.12f, this.transform.position.z);
                     float distanceCheck = Vector3.Distance(grappleStart, grapplePivot);
-                    if ((!grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance) || (grappleSurface.GetComponent<SurfaceLogic>().limitPlayerGrappleDistance && (grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance > 0) && (distanceCheck <= grappleSurface.GetComponent<SurfaceLogic>().maxAllowedGrappleDistance)))
+                    SurfaceLogic targetFace = grappleSurface.GetComponent<SurfaceLogic>();
+                    if (GrappleTakeoff.HasValue)
+                        distanceCheck = Mathf.Max(distanceCheck, Vector3.Distance(GrappleTakeoff.Value, grapplePivot));
+                    if (targetFace && (!targetFace.limitPlayerGrappleDistance ||
+                        (targetFace.maxAllowedGrappleDistance > 0f && distanceCheck <= targetFace.maxAllowedGrappleDistance)))
                     {
                         spiderAnimationPlayer.cueAnimAttacking = true;
                         grappleSurface.GetComponent<SurfaceLogic>().eventPlayerWebGrappleLineConnected();
@@ -1926,7 +1942,15 @@ public class SpiderLogic : MonoBehaviour
                     }
                 }
 
-                Debug.Log("You Died");
+                if (menuWaitTimer > 0)
+                {
+                    menuWaitTimer--;
+                }
+                else
+                {
+                    menuManager.ShowDeathMenu();
+                }
+                
                 break;
             case 11: // won (The player has completed their current level objective)
 
@@ -1941,10 +1965,18 @@ public class SpiderLogic : MonoBehaviour
                 else
                 {
                     camera.GetComponent<MouseAimCamera>().noSpin = true;
-                    this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, this.transform.rotation.eulerAngles.y + 1f, this.transform.rotation.eulerAngles.z);
+                    this.transform.rotation = Quaternion.Euler(this.transform.rotation.eulerAngles.x, this.transform.rotation.eulerAngles.y + 1.2f, this.transform.rotation.eulerAngles.z);
                 }
 
-                Debug.Log("You Won");
+                if (menuWaitTimer > 0)
+                {
+                    menuWaitTimer--;
+                }
+                else
+                {
+                    menuManager.ShowWinMenu();
+                }
+
                 break;
         }
 

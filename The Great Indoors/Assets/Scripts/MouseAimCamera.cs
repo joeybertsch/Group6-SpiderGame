@@ -5,6 +5,7 @@ public class MouseAimCamera : MonoBehaviour
     public GameObject target;
     public bool locked;
     public bool noSpin;
+    public bool stopped;
 
     float XRotateSpeed = 0.9f;
     float YRotateSpeed = 0.8f;
@@ -20,6 +21,7 @@ public class MouseAimCamera : MonoBehaviour
     {
         locked = false;
         noSpin = false;
+        stopped = false;
         cameraOffset = new Vector3(0.0f, 1.4f, -7.0f);
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -32,9 +34,12 @@ public class MouseAimCamera : MonoBehaviour
         float horizontal = Input.GetAxis("Mouse X") * XRotateSpeed;
         float vertical = Input.GetAxis("Mouse Y") * YRotateSpeed;
 
-        cameraPitch += vertical;
+        if (!stopped)
+        {
+            cameraPitch += vertical;
+        }
 
-        if (!locked)
+        if (!locked && !stopped)
         {
             target.GetComponent<SpiderLogic>().facingAngle += horizontal;
             target.transform.Rotate(0, horizontal, 0);
