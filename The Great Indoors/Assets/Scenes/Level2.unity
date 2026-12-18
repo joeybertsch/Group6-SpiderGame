@@ -377,6 +377,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (8)
@@ -874,6 +878,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (3)
@@ -1179,6 +1187,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -2334,6 +2346,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (10)
@@ -2584,6 +2600,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -3760,6 +3780,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (29)
@@ -3991,7 +4015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 15
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -4363,6 +4387,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (1)
@@ -4673,6 +4701,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -4988,6 +5020,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (4)
@@ -5060,6 +5096,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -7263,6 +7303,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (8)
@@ -7335,6 +7379,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -7429,6 +7477,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (6)
@@ -7506,6 +7558,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -8493,7 +8549,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 8
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -9237,6 +9293,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -10841,6 +10901,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (5)
@@ -11242,6 +11306,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -12091,6 +12159,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (3)
@@ -12713,6 +12785,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (13)
@@ -13189,7 +13265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 8
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -13546,6 +13622,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (11)
@@ -13687,6 +13767,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -13921,6 +14005,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -14209,6 +14297,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (17)
@@ -14378,6 +14470,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -15901,6 +15997,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (16)
@@ -16287,6 +16387,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -17432,6 +17536,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (17)
@@ -17591,6 +17699,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -17761,6 +17873,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -19087,6 +19203,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -20497,7 +20617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -20571,6 +20691,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -21044,6 +21168,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -21544,6 +21672,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (20)
@@ -21987,6 +22119,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -22512,6 +22648,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (14)
@@ -22720,6 +22860,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -23108,6 +23252,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (22)
@@ -23190,6 +23338,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -23535,6 +23687,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -24771,7 +24927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 8
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -25697,6 +25853,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (19)
@@ -25774,6 +25934,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -26087,6 +26251,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (18)
@@ -26164,6 +26332,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -26553,6 +26725,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -27656,6 +27832,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (14)
@@ -27728,6 +27908,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -28422,6 +28606,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (1)
@@ -28716,6 +28904,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (6)
@@ -28903,7 +29095,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 15
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -29149,6 +29341,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -29708,6 +29904,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (5)
@@ -29863,6 +30063,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (8)
@@ -29955,6 +30159,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -30105,6 +30313,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -30513,6 +30725,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (12)
@@ -30672,6 +30888,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -31355,6 +31575,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (25)
@@ -31797,6 +32021,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (23)
@@ -31946,6 +32174,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -33059,6 +33291,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (12)
@@ -33146,6 +33382,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -33388,6 +33628,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (9)
@@ -33470,6 +33714,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -33850,7 +34098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 8
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -33939,6 +34187,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -35533,6 +35785,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -38991,6 +39247,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (2)
@@ -39063,6 +39323,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -39143,7 +39407,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 12
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -39216,7 +39480,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30000000
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -39290,6 +39558,10 @@ PrefabInstance:
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: limitPlayerGrappleDistance
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -42638,6 +42910,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface
@@ -42705,7 +42981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 8
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
@@ -42806,6 +43082,10 @@ PrefabInstance:
       propertyPath: limitPlayerGrappleDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
+      propertyPath: maxAllowedGrappleDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
       value: Surface (3)
@@ -42873,7 +43153,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652612, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: maxAllowedGrappleDistance
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8273684658389652615, guid: 47cd4fda8a237624597fb2e0df361914, type: 3}
       propertyPath: m_Name
